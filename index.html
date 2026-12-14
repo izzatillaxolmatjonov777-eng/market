@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Online Do'kon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+       <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+       
+    <style>
+      :root {
+        --bg: #f3f6f4;
+        --card: #fff;
+        --tx: #122019;
+        --mut: #617268;
+        --bd: #e0e8e4;
+        --pri: #0f8f6b;
+        --pri2: #0b6f53;
+        --soft: #e4f4ee;
+        --sale: #e5484d;
+        --gold: #f2b134;
+        --sh:
+          0 1px 2px rgba(16, 40, 32, 0.06), 0 8px 24px rgba(16, 40, 32, 0.06);
+        --nav: 64px;
+      }
+      [data-theme="dark"] {
+        --bg: #0d1412;
+        --card: #16201d;
+        --tx: #e8f1ed;
+        --mut: #8da39a;
+        --bd: #25332e;
+        --pri: #2cc49a;
+        --pri2: #5fe0bb;
+        --soft: #193029;
+        --sale: #ff6b70;
+        --sh: 0 1px 2px rgba(0, 0, 0, 0.4);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font-family: Onest, system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--tx);
+        font-size: 15px;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--pri);
+        outline-offset: 2px;
+      }
+      svg.lucide {
+        width: 20px;
+        height: 20px;
+        stroke-width: 2;
+        flex-shrink: 0;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 16px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--card);
+        border-bottom: 1px solid var(--bd);
+      }
+      .hd {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 64px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 18px;
+        white-space: nowrap;
+      }
+      .logo svg {
+        color: var(--pri);
+        width: 26px;
+        height: 26px;
+      }
+      .srch {
+        position: relative;
+        flex: 1;
+        max-width: 520px;
+        min-width: 0;
+      }
+      .srch svg {
+        position: absolute;
+        left: 12px;
+        top: 11px;
+        color: var(--mut);
+      }
+      .acts {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+      }
+      .ib {
+        position: relative;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        border: 1px solid var(--bd);
+        flex-shrink: 0;
+      }
+      .ib:hover {
+        border-color: var(--pri);
+      }
+      .badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        min-width: 20px;
+        height: 20px;
+        border-radius: 10px;
+        background: var(--sale);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        padding: 0 5px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 42px;
+        padding: 0 18px;
+        border-radius: 12px;
+        background: var(--pri);
+        color: #fff;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: var(--pri2);
+      }
+      .btn.sec {
+        background: var(--bg);
+        color: var(--tx);
+        border: 1px solid var(--bd);
+      }
+      .btn.sm {
+        height: 38px;
+        padding: 0 14px;
+        font-size: 14px;
+      }
+      .btn.full {
+        width: 100%;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--pri);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--pri);
+        color: #fff;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border-radius: 12px;
+        border: 1px solid var(--bd);
+        background: var(--bg);
+      }
+      textarea {
+        height: 90px;
+        padding: 10px 12px;
+        resize: vertical;
+      }
+      .srch input {
+        padding-left: 40px;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 16px 0 4px;
+        scrollbar-width: none;
+      }
+      .tab {
+        white-space: nowrap;
+        padding: 9px 16px;
+        border-radius: 999px;
+        background: var(--card);
+        border: 1px solid var(--bd);
+        font-weight: 500;
+      }
+      .tab.on {
+        background: var(--pri);
+        border-color: var(--pri);
+        color: #fff;
+      }
+      .tool {
+        display: flex;
+        gap: 10px;
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+      .tool select {
+        width: auto;
+        min-width: 170px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+        padding-bottom: 40px;
+      }
+      .pc {
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--sh);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        min-width: 0;
+        transition: transform 0.15s;
+      }
+      .pc:hover {
+        transform: translateY(-2px);
+      }
+      .pc img,
+      .ph {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        background: var(--bg);
+      }
+      .ph {
+        display: grid;
+        place-items: center;
+        color: var(--mut);
+      }
+      .pb {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .pn {
+        font-weight: 500;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-break: break-word;
+      }
+      .by {
+        color: var(--mut);
+        font-size: 12px;
+      }
+      .pp {
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .pp b {
+        font-size: 17px;
+      }
+      .pp s {
+        color: var(--mut);
+        font-size: 13px;
+      }
+      .off {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--sale);
+        color: #fff;
+        font-weight: 700;
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+      .del {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--card);
+        color: var(--sale);
+        display: grid;
+        place-items: center;
+        box-shadow: var(--sh);
+      }
+      .empty {
+        text-align: center;
+        padding: 70px 16px;
+        color: var(--mut);
+      }
+      .empty svg {
+        width: 56px;
+        height: 56px;
+        color: var(--pri);
+        margin-bottom: 12px;
+      }
+      .empty h2 {
+        color: var(--tx);
+        margin-bottom: 6px;
+      }
+      .ov {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 15, 11, 0.55);
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .md {
+        background: var(--card);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 460px;
+        max-height: 92vh;
+        overflow: auto;
+        padding: 22px;
+      }
+      .md h3 {
+        font-size: 19px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .fl {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        color: var(--mut);
+      }
+      .r2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .pv {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border-radius: 12px;
+        background: var(--bg) center/cover;
+        display: grid;
+        place-items: center;
+        color: var(--mut);
+        border: 1px dashed var(--bd);
+      }
+      .keyic {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        background: var(--soft);
+        color: var(--pri);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 12px;
+      }
+      .keyic svg {
+        width: 30px;
+        height: 30px;
+      }
+      .code {
+        text-align: center;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        height: 54px;
+        text-transform: uppercase;
+      }
+      .hint {
+        color: var(--mut);
+        font-size: 14px;
+        text-align: center;
+        margin-bottom: 16px;
+        line-height: 1.5;
+      }
+      .err {
+        color: var(--sale);
+        font-weight: 600;
+        text-align: center;
+        min-height: 22px;
+        margin: 8px 0;
+      }
+      .shake {
+        animation: sh 0.35s;
+      }
+      @keyframes sh {
+        25% {
+          transform: translateX(-8px);
+        }
+        75% {
+          transform: translateX(8px);
+        }
+      }
+      .dr {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 420px;
+        background: var(--card);
+        z-index: 41;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+      }
+      .dr > div {
+        padding: 16px;
+      }
+      .dh {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--bd);
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .db {
+        flex: 1;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ci {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .ci img,
+      .ci .ph {
+        width: 64px;
+        height: 64px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+        aspect-ratio: auto;
+      }
+      .ci .in {
+        flex: 1;
+        min-width: 0;
+      }
+      .qt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .qt button {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid var(--bd);
+        display: grid;
+        place-items: center;
+      }
+      .tot {
+        display: flex;
+        justify-content: space-between;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .ptabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 16px;
+        overflow-x: auto;
+      }
+      .ptabs .tab {
+        padding: 7px 12px;
+        font-size: 14px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--bd);
+        font-size: 14px;
+      }
+      .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .bn {
+        display: none;
+      }
+      #toasts {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        width: calc(100% - 32px);
+        pointer-events: none;
+      }
+      .ts {
+        background: var(--tx);
+        color: var(--bg);
+        padding: 11px 16px;
+        border-radius: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        animation: in 0.2s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      @media (max-width: 700px) {
+        body {
+          padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom));
+        }
+        .wrap {
+          padding: 0 12px;
+        }
+        .hd {
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 10px 0;
+        }
+        .logo {
+          font-size: 17px;
+        }
+        .srch {
+          order: 9;
+          flex: 1 1 100%;
+          max-width: none;
+        }
+        .hide-m {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .pb {
+          padding: 10px;
+        }
+        .pp b {
+          font-size: 15px;
+        }
+        .tool select {
+          flex: 1;
+          min-width: 0;
+        }
+        .ov {
+          align-items: flex-end;
+          padding: 0;
+        }
+        .md {
+          border-radius: 20px 20px 0 0;
+          max-width: none;
+          padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+        }
+        .bn {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: calc(var(--nav) + env(safe-area-inset-bottom));
+          padding-bottom: env(safe-area-inset-bottom);
+          background: var(--card);
+          border-top: 1px solid var(--bd);
+          z-index: 30;
+        }
+        .bn a,
+        .bn button {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          font-size: 11px;
+          color: var(--mut);
+          position: relative;
+        }
+        .bn .on {
+          color: var(--pri);
+          font-weight: 600;
+        }
+        .bn .badge {
+          top: 6px;
+          right: calc(50% - 26px);
+        }
+        #toasts {
+          bottom: calc(var(--nav) + 14px);
+        }
+        .acts .cart-t,
+        .acts .user-t {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header><div class="wrap hd " style="padding: 10px;" id="hd"></div></header>
+    <main class="wrap">
+      <div class="tabs " id="tabs"></div>
+      <div class="tool" id="tool"></div>
+      <div class="grid" id="grid"></div>
+    </main>
+    <div id="layer"></div>
+    <div id="toasts"></div>
+    <script>
+      /* ===== onam do'koni: umumiy yadro (barcha sahifalar ulaydi) ===== */
+      const CONFIG = {
+        SHOP: "Online Do'kon",
+        CUR: "so'm",
+        PHONE: "+998 90 000 00 00",
+        BOT: "YOUR_BOT_USERNAME",
+        ENDPOINT: "/api/order",
+        /* KODLAR: kim shu kodni kiritsa, saytga tovar joylay oladi. owner:1 = hamma tovarni o'chira oladi */
+        CODES: {
+        FOODCITY2026: { name: "Onam", owner: 1 },
+          SOTUVCHI1: { name: "Sotuvchi 1" },
+          SOTUVCHI2: { name: "Sotuvchi 2" },
+        },
+      };
+      const DB = {
+        get(k, d) {
+          try {
+            const v = localStorage.getItem("ob_" + k);
+            return v ? JSON.parse(v) : d;
+          } catch {
+            return d;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem("ob_" + k, JSON.stringify(v));
+          } catch {
+            toast(t("full"), "alert-triangle");
+          }
+        },
+      };
+      const D = {
+        uz: {
+          all: "Hammasi",
+          search: "Mahsulot qidirish",
+          login: "Kirish",
+          logout: "Chiqish",
+          cart: "Savat",
+          add: "Savatga",
+          nf: "Mahsulotlar topilmadi",
+          nfSub: "Bu bo'limda hozircha mahsulot yo'q.",
+          addP: "Mahsulot qo'shish",
+          name: "Nomi",
+          price: "Asl narx",
+          sale: "Chegirmali narx",
+          cat: "Bo'lim",
+          desc: "Tavsif",
+          upload: "Rasm yuklash",
+          imgUrl: "yoki rasm havolasi",
+          save: "Saqlash",
+          cancel: "Bekor qilish",
+          total: "Jami",
+          checkout: "Buyurtma berish",
+          empty: "Savat bo'sh",
+          sent: "Buyurtma yuborildi",
+          sentTg: "Telegram ochildi: xabarni yuboring",
+          profile: "Profil",
+          orders: "Buyurtmalar",
+          settings: "Sozlamalar",
+          lang: "Til",
+          theme: "Tun rejimi",
+          phone: "Telefon",
+          fname: "Ism",
+          comment: "Izoh",
+          del: "O'chirildi",
+          needLogin: "Buyurtma uchun avval kiring",
+          noOrd: "Buyurtmalar yo'q",
+          chooseLang: "Tilni tanlang",
+          added: "Savatga qo'shildi",
+          saved: "Saqlandi",
+          fill: "Nom va narxni to'ldiring",
+          full: "Xotira to'ldi: rasm kichikroq bo'lsin",
+          hi: "Xush kelibsiz",
+          disc: "Chegirma",
+          sure: "O'chirilsinmi?",
+          code: "Kod",
+          codeT: "Sotuvchi kodi",
+          codeH: "Kodni kiriting: shundan so'ng saytga mahsulot joylay olasiz.",
+          codeBad: "Kod noto'g'ri. Qayta tekshiring.",
+          codeOk: "Sotuvchi rejimi yoqildi",
+          seller: "Siz sotuvchisiz",
+          exit: "Sotuvchidan chiqish",
+          enter: "Tasdiqlash",
+          home: "Asosiy",
+          newest: "Yangilari",
+          asc: "Arzonroq",
+          desc2: "Qimmatroq",
+          bigD: "Chegirma ko'p",
+          onlyD: "Faqat chegirmali",
+          allP: "Barcha mahsulotlar",
+          newB: "Yangi",
+          inS: "Mavjud",
+          call: "Qo'ng'iroq qilish",
+          by: "Sotuvchi",
+        },
+        ru: {
+          all: "Все",
+          search: "Поиск товаров",
+          login: "Войти",
+          logout: "Выйти",
+          cart: "Корзина",
+          add: "В корзину",
+          nf: "Товары не найдены",
+          nfSub: "В этом разделе пока нет товаров.",
+          addP: "Добавить товар",
+          name: "Название",
+          price: "Цена",
+          sale: "Цена со скидкой",
+          cat: "Раздел",
+          desc: "Описание",
+          upload: "Загрузить фото",
+          imgUrl: "или ссылка на фото",
+          save: "Сохранить",
+          cancel: "Отмена",
+          total: "Итого",
+          checkout: "Оформить заказ",
+          empty: "Корзина пуста",
+          sent: "Заказ отправлен",
+          sentTg: "Открыт Telegram: отправьте сообщение",
+          profile: "Профиль",
+          orders: "Заказы",
+          settings: "Настройки",
+          lang: "Язык",
+          theme: "Тёмная тема",
+          phone: "Телефон",
+          fname: "Имя",
+          comment: "Комментарий",
+          del: "Удалено",
+          needLogin: "Сначала войдите, чтобы заказать",
+          noOrd: "Заказов нет",
+          chooseLang: "Выберите язык",
+          added: "Добавлено в корзину",
+          saved: "Сохранено",
+          fill: "Заполните название и цену",
+          full: "Память заполнена: уменьшите фото",
+          hi: "Добро пожаловать",
+          disc: "Скидка",
+          sure: "Удалить?",
+          code: "Код",
+          codeT: "Код продавца",
+          codeH: "Введите код, и вы сможете размещать товары на сайте.",
+          codeBad: "Неверный код. Проверьте и повторите.",
+          codeOk: "Режим продавца включён",
+          seller: "Вы продавец",
+          exit: "Выйти из режима продавца",
+          enter: "Подтвердить",
+          home: "Главная",
+          newest: "Новинки",
+          asc: "Дешевле",
+          desc2: "Дороже",
+          bigD: "Больше скидка",
+          onlyD: "Только со скидкой",
+          allP: "Все товары",
+          newB: "Новинка",
+          inS: "В наличии",
+          call: "Позвонить",
+          by: "Продавец",
+        },
+        en: {
+          all: "All",
+          search: "Search products",
+          login: "Sign in",
+          logout: "Sign out",
+          cart: "Cart",
+          add: "Add",
+          nf: "No products found",
+          nfSub: "There are no products in this section yet.",
+          addP: "Add product",
+          name: "Name",
+          price: "Original price",
+          sale: "Sale price",
+          cat: "Section",
+          desc: "Description",
+          upload: "Upload image",
+          imgUrl: "or image URL",
+          save: "Save",
+          cancel: "Cancel",
+          total: "Total",
+          checkout: "Place order",
+          empty: "Your cart is empty",
+          sent: "Order sent",
+          sentTg: "Telegram opened: send the message",
+          profile: "Profile",
+          orders: "Orders",
+          settings: "Settings",
+          lang: "Language",
+          theme: "Dark mode",
+          phone: "Phone",
+          fname: "Name",
+          comment: "Comment",
+          del: "Deleted",
+          needLogin: "Sign in to place an order",
+          noOrd: "No orders yet",
+          chooseLang: "Choose your language",
+          added: "Added to cart",
+          saved: "Saved",
+          fill: "Fill in name and price",
+          full: "Storage full: use a smaller image",
+          hi: "Welcome",
+          disc: "Discount",
+          sure: "Delete?",
+          code: "Code",
+          codeT: "Seller code",
+          codeH: "Enter the code to start posting products on the site.",
+          codeBad: "Wrong code. Check it and try again.",
+          codeOk: "Seller mode is on",
+          seller: "You are a seller",
+          exit: "Leave seller mode",
+          enter: "Confirm",
+          home: "Home",
+          newest: "Newest",
+          asc: "Price: low to high",
+          desc2: "Price: high to low",
+          bigD: "Biggest discount",
+          onlyD: "Discounted only",
+          allP: "All products",
+          newB: "New",
+          inS: "In stock",
+          call: "Call us",
+          by: "Seller",
+        },
+      };
+      const st = {
+        lang: DB.get("lang", null),
+        theme: DB.get(
+          "theme",
+          matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light",
+        ),
+        products: DB.get("products", []),
+        cart: DB.get("cart", {}),
+        user: DB.get("user", null),
+        orders: DB.get("orders", []),
+        seller: DB.get("seller", null),
+        cat: "all",
+        q: "",
+        sort: "new",
+        onlyD: false,
+      };
+      if (st.seller && !CONFIG.CODES[st.seller.code]) st.seller = null;
+      const t = (k) => D[st.lang || "uz"][k] ?? D.uz[k] ?? k;
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const money = (n) =>
+        Number(n)
+          .toLocaleString("ru-RU")
+          .replace(/\u00a0/g, " ") +
+        " " +
+        CONFIG.CUR;
+      const ico = (n, c = "") => `<i data-lucide="${n}" class="${c}"></i>`;
+      const icons = () => window.lucide && lucide.createIcons();
+      const cur = (p) => (p.sale && p.sale < p.price ? p.sale : p.price);
+      const pct = (p) =>
+        p.sale && p.sale < p.price
+          ? Math.round((1 - p.sale / p.price) * 100)
+          : 0;
+      const cartCount = () => Object.values(st.cart).reduce((a, b) => a + b, 0);
+      const redraw = () => {
+        header();
+        window.renderPage && renderPage();
+      };
+
+      function toast(msg, icon = "check-circle-2") {
+        const e = document.createElement("div");
+        e.className = "ts";
+        e.innerHTML = ico(icon) + `<span>${esc(msg)}</span>`;
+        $("#toasts").appendChild(e);
+        icons();
+        setTimeout(() => e.remove(), 2600);
+      }
+      function applyTheme() {
+        document.documentElement.dataset.theme = st.theme;
+        DB.set("theme", st.theme);
+      }
+      function flip() {
+        st.theme = st.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        redraw();
+      }
+      function setLang(l) {
+        st.lang = l;
+        DB.set("lang", l);
+        document.documentElement.lang = l;
+        redraw();
+      }
+      function modal(html) {
+        $("#layer").innerHTML =
+          `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true">${html}</div></div>`;
+        $("#ov").onclick = (e) => {
+          if (e.target.id === "ov" && st.lang) closeLayer();
+        };
+        icons();
+      }
+      function closeLayer() {
+        $("#layer").innerHTML = "";
+      }
+      const head = (title) =>
+        `<h3><span>${title}</span><button class="ib" onclick="closeLayer()" aria-label="close">${ico("x")}</button></h3>`;
+
+      /* ===== HEADER + pastki navigatsiya (telefonda) ===== */
+      function header() {
+        const u = st.user,
+          s = st.seller,
+          page = location.pathname.split("/").pop() || "index.html";
+        $("#hd").innerHTML =
+          `<a class="logo" href="index.html">${ico("store")}<span>${esc(CONFIG.SHOP)}</span></a>
+  <div class="srch">${ico("search")}<input id="q" placeholder="${t("search")}" value="${esc(st.q)}" oninput="st.q=this.value;window.renderGrid&&renderGrid()"></div>
+  <div class="acts">
+    ${s ? `<button class="btn sm" onclick="productForm()">${ico("plus")}<span class="hide-m">${t("addP")}</span></button>` : ""}
+    <button class="btn sm sec" onclick="codeForm()">${ico("key-round")}<span class="hide-m">${s ? esc(s.name) : t("code")}</span></button>
+    <button class="ib" onclick="flip()" aria-label="theme">${ico(st.theme === "dark" ? "sun" : "moon")}</button>
+    <button class="ib cart-t" onclick="openCart()" aria-label="${t("cart")}">${ico("shopping-cart")}<span class="badge" ${cartCount() ? "" : "hidden"}>${cartCount()}</span></button>
+    ${u ? `<button class="avatar user-t" onclick="openProfile('profile')">${esc((u.name[0] || "?").toUpperCase())}</button>` : `<button class="btn user-t" onclick="loginForm()">${ico("log-in")}<span>${t("login")}</span></button>`}
+  </div>`;
+        let bn = $("#bn");
+        if (!bn) {
+          bn = document.createElement("nav");
+          bn.id = "bn";
+          bn.className = "bn";
+          document.body.appendChild(bn);
+        }
+        bn.innerHTML = `<a href="index.html" class="${page === "index.html" ? "on" : ""}">${ico("house")}<span>${t("home")}</span></a>
+  <button onclick="openCart()">${ico("shopping-cart")}<span>${t("cart")}</span><span class="badge" ${cartCount() ? "" : "hidden"}>${cartCount()}</span></button>
+  <button onclick="codeForm()" class="${s ? "on" : ""}">${ico("key-round")}<span>${s ? esc(s.name) : t("code")}</span></button>
+  <button onclick="${u ? "openProfile('profile')" : "loginForm()"}">${ico("user-round")}<span>${u ? esc(u.name.split(" ")[0]) : t("login")}</span></button>`;
+        icons();
+      }
+      function updateBadge() {
+        document.querySelectorAll(".badge").forEach((b) => {
+          b.textContent = cartCount();
+          b.hidden = !cartCount();
+        });
+      }
+
+      /* ===== KOD OYNASI ===== */
+      function codeForm() {
+        if (st.seller) {
+          return modal(`${head(t("codeT"))}<div class="keyic">${ico("badge-check")}</div>
+  <p class="hint"><b>${t("seller")}: ${esc(st.seller.name)}</b></p>
+  <div class="menu"><button class="btn full" onclick="closeLayer();productForm()">${ico("plus")}${t("addP")}</button>
+  <button class="btn sec full" onclick="sellerOut()">${ico("log-out")}${t("exit")}</button></div>`);
+        }
+        modal(`${head(t("codeT"))}<div class="keyic">${ico("key-round")}</div><p class="hint">${t("codeH")}</p>
+  <input id="cd" class="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${t("code")}">
+  <p class="err" id="ce"></p>
+  <button class="btn full" onclick="checkCode()">${ico("check")}${t("enter")}</button>`);
+        const i = $("#cd");
+        i.focus();
+        i.onkeydown = (e) => {
+          if (e.key === "Enter") checkCode();
+        };
+      }
+      function checkCode() {
+        const i = $("#cd"),
+          v = i.value.trim().toUpperCase(),
+          c = CONFIG.CODES[v];
+        if (!c) {
+          $("#ce").textContent = t("codeBad");
+          i.classList.remove("shake");
+          void i.offsetWidth;
+          i.classList.add("shake");
+          return;
+        }
+        st.seller = { code: v, name: c.name, owner: !!c.owner };
+        DB.set("seller", st.seller);
+        closeLayer();
+        redraw();
+        toast(t("codeOk"), "badge-check");
+      }
+      function sellerOut() {
+        st.seller = null;
+        DB.set("seller", null);
+        closeLayer();
+        redraw();
+      }
+
+      /* ===== TOVAR JOYLASH (faqat sotuvchi) ===== */
+      function productForm() {
+        if (!st.seller) return codeForm();
+        modal(`${head(t("addP"))}
+  <div class="fl"><div class="pv" id="pv">${ico("image")}</div>
+  <div class="r2"><label class="btn sec sm" style="cursor:pointer">${ico("upload")}${t("upload")}<input type="file" accept="image/*" id="pf" hidden></label><input id="pu" placeholder="${t("imgUrl")}"></div></div>
+  <label class="fl">${t("name")}<input id="pn"></label>
+  <div class="r2"><label class="fl">${t("price")}<input id="pr" type="number" min="0" inputmode="numeric"></label><label class="fl">${t("sale")}<input id="ps" type="number" min="0" inputmode="numeric"></label></div>
+  <p id="pa" style="margin:-4px 0 12px;color:var(--sale);font-weight:600"></p>
+  <label class="fl">${t("cat")}<input id="pc" list="cl" autocomplete="off"><datalist id="cl">${[...new Set(st.products.map((p) => p.cat).filter(Boolean))].map((c) => `<option value="${esc(c)}">`).join("")}</datalist></label>
+  <label class="fl">${t("desc")}<textarea id="pd"></textarea></label>
+  <div class="r2"><button class="btn sec" onclick="closeLayer()">${t("cancel")}</button><button class="btn" onclick="saveP()">${ico("check")}${t("save")}</button></div>`);
+        window._img = "";
+        const prev = (s) => {
+          window._img = s;
+          $("#pv").style.backgroundImage = `url("${s}")`;
+          $("#pv").innerHTML = "";
+        };
+        $("#pu").oninput = (e) => prev(e.target.value.trim());
+        $("#pf").onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            const im = new Image();
+            im.onload = () => {
+              const k = Math.min(1, 640 / Math.max(im.width, im.height)),
+                c = document.createElement("canvas");
+              c.width = im.width * k;
+              c.height = im.height * k;
+              c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+              prev(c.toDataURL("image/jpeg", 0.78));
+            };
+            im.src = r.result;
+          };
+          r.readAsDataURL(f);
+        };
+        $("#pr").oninput = $("#ps").oninput = () => {
+          const a = +$("#pr").value,
+            b = +$("#ps").value;
+          $("#pa").textContent =
+            a && b && b < a
+              ? `${t("disc")}: -${Math.round((1 - b / a) * 100)}%`
+              : "";
+        };
+      }
+      function saveP() {
+        const name = $("#pn").value.trim(),
+          price = +$("#pr").value,
+          sale = +$("#ps").value || 0;
+        if (!name || !price) return toast(t("fill"), "alert-circle");
+        st.products.unshift({
+          id: "p" + Date.now(),
+          name,
+          price,
+          sale,
+          cat: $("#pc").value.trim(),
+          desc: $("#pd").value.trim(),
+          img: window._img || "",
+          at: Date.now(),
+          by: st.seller.code,
+          byName: st.seller.name,
+        });
+        DB.set("products", st.products);
+        closeLayer();
+        redraw();
+        toast(t("saved"));
+      }
+      function delP(id) {
+        if (!confirm(t("sure"))) return;
+        st.products = st.products.filter((p) => p.id !== id);
+        delete st.cart[id];
+        DB.set("products", st.products);
+        DB.set("cart", st.cart);
+        redraw();
+        updateBadge();
+        toast(t("del"), "trash-2");
+      }
+      const canDel = (p) =>
+        st.seller && (st.seller.owner || p.by === st.seller.code);
+
+      /* ===== SAVAT / BUYURTMA ===== */
+      function addCart(id) {
+        st.cart[id] = (st.cart[id] || 0) + 1;
+        DB.set("cart", st.cart);
+        updateBadge();
+        toast(t("added"), "shopping-cart");
+      }
+      function qty(id, d) {
+        st.cart[id] = (st.cart[id] || 0) + d;
+        if (st.cart[id] <= 0) delete st.cart[id];
+        DB.set("cart", st.cart);
+        updateBadge();
+        openCart();
+      }
+      const cartItems = () =>
+        Object.entries(st.cart)
+          .map(([id, n]) => ({ p: st.products.find((x) => x.id === id), n }))
+          .filter((x) => x.p);
+      function openCart() {
+        const items = cartItems(),
+          sum = items.reduce((a, x) => a + cur(x.p) * x.n, 0);
+        $("#layer").innerHTML =
+          `<div class="ov" id="ov" style="justify-content:flex-end;padding:0;align-items:stretch"><aside class="dr">
+  <div class="dh"><span>${t("cart")}</span><button class="ib" onclick="closeLayer()" aria-label="close">${ico("x")}</button></div>
+  <div class="db">${
+    items.length
+      ? items
+          .map(
+            ({
+              p,
+              n,
+            }) => `<div class="ci">${p.img ? `<img src="${esc(p.img)}" alt="">` : `<div class="ph">${ico("image")}</div>`}
+  <div class="in"><div class="pn">${esc(p.name)}</div><b>${money(cur(p))}</b><div class="qt"><button onclick="qty('${p.id}',-1)" aria-label="-">${ico("minus")}</button><span>${n}</span><button onclick="qty('${p.id}',1)" aria-label="+">${ico("plus")}</button></div></div>
+  <button class="ib" onclick="qty('${p.id}',-${n})" aria-label="remove">${ico("trash-2")}</button></div>`,
+          )
+          .join("")
+      : `<div class="empty">${ico("shopping-bag")}<p>${t("empty")}</p></div>`
+  }</div>
+  ${items.length ? `<div style="border-top:1px solid var(--bd)"><div class="tot"><span>${t("total")}</span><span>${money(sum)}</span></div><button class="btn full" onclick="checkout()">${ico("send")}${t("checkout")}</button></div>` : ""}</aside></div>`;
+        $("#ov").onclick = (e) => {
+          if (e.target.id === "ov") closeLayer();
+        };
+        icons();
+      }
+      function checkout() {
+        if (!st.user) {
+          toast(t("needLogin"), "info");
+          return loginForm();
+        }
+        modal(`${head(t("checkout"))}<label class="fl">${t("fname")}<input id="on" value="${esc(st.user.name)}"></label>
+  <label class="fl">${t("phone")}<input id="op" type="tel" value="${esc(st.user.phone || "")}"></label>
+  <label class="fl">${t("comment")}<textarea id="oc"></textarea></label>
+  <button class="btn full" onclick="sendOrder()">${ico("send")}${t("checkout")}</button>`);
+      }
+      async function sendOrder() {
+        const name = $("#on").value.trim(),
+          phone = $("#op").value.trim();
+        if (!name || !phone) return toast(t("fill"), "alert-circle");
+        const items = cartItems(),
+          sum = items.reduce((a, x) => a + cur(x.p) * x.n, 0),
+          cm = $("#oc").value.trim();
+        const text =
+          `Yangi buyurtma\n${name}, ${phone}\n\n` +
+          items
+            .map(
+              ({ p, n }, i) =>
+                `${i + 1}. ${p.name} x${n} = ${money(cur(p) * n)}${p.byName ? ` (${p.byName})` : ""}`,
+            )
+            .join("\n") +
+          `\n\n${t("total")}: ${money(sum)}` +
+          (cm ? `\n${t("comment")}: ${cm}` : "");
+        let ok = false;
+        try {
+          const r = await fetch(CONFIG.ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text }),
+          });
+          ok = r.ok;
+        } catch {}
+        if (!ok) {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {}
+          window.open(`https://t.me/${CONFIG.BOT}`, "_blank");
+        }
+        st.orders.unshift({
+          at: Date.now(),
+          sum,
+          lines: items.map(({ p, n }) => `${p.name} x${n}`),
+        });
+        DB.set("orders", st.orders);
+        st.cart = {};
+        DB.set("cart", st.cart);
+        updateBadge();
+        closeLayer();
+        toast(ok ? t("sent") : t("sentTg"), "send");
+      }
+
+      /* ===== KIRISH / PROFIL ===== */
+      function loginForm() {
+        modal(`${head(t("login"))}<label class="fl">${t("fname")}<input id="ln" autocomplete="name"></label>
+  <label class="fl">${t("phone")}<input id="lp" type="tel" placeholder="+998" autocomplete="tel"></label>
+  <button class="btn full" onclick="doLogin()">${ico("log-in")}${t("login")}</button>`);
+      }
+      function doLogin() {
+        const name = $("#ln").value.trim();
+        if (!name) return toast(t("fill"), "alert-circle");
+        st.user = { name, phone: $("#lp").value.trim() };
+        DB.set("user", st.user);
+        closeLayer();
+        redraw();
+        toast(`${t("hi")}, ${name}`);
+      }
+      function openProfile(tab) {
+        const u = st.user || { name: "", phone: "" };
+        const body = {
+          profile: `<label class="fl">${t("fname")}<input id="un" value="${esc(u.name)}"></label><label class="fl">${t("phone")}<input id="up" type="tel" value="${esc(u.phone)}"></label>
+    <div class="r2"><button class="btn sec" onclick="logout()">${ico("log-out")}${t("logout")}</button><button class="btn" onclick="saveProfile()">${ico("check")}${t("save")}</button></div>`,
+          orders: st.orders.length
+            ? st.orders
+                .map(
+                  (o) =>
+                    `<div class="row"><div><b>${new Date(o.at).toLocaleDateString()}</b><div style="color:var(--mut)">${o.lines.map(esc).join(", ")}</div></div><b>${money(o.sum)}</b></div>`,
+                )
+                .join("")
+            : `<div class="empty">${ico("receipt")}<p>${t("noOrd")}</p></div>`,
+          settings: `<label class="fl">${t("lang")}<select onchange="setLang(this.value);openProfile('settings')">${[
+            ["uz", "O'zbekcha"],
+            ["ru", "Русский"],
+            ["en", "English"],
+          ]
+            .map(
+              ([v, n]) =>
+                `<option value="${v}" ${st.lang === v ? "selected" : ""}>${n}</option>`,
+            )
+            .join("")}</select></label>
+    <button class="btn sec full" style="margin-bottom:12px" onclick="flip();openProfile('settings')">${ico(st.theme === "dark" ? "sun" : "moon")}${t("theme")}</button>
+    <a class="btn sec full" href="tel:${CONFIG.PHONE.replace(/\s/g, "")}">${ico("phone")}${t("call")}</a>`,
+        }[tab];
+        modal(
+          `${head(t("profile"))}<div class="ptabs">${["profile", "orders", "settings"].map((k) => `<button class="tab ${tab === k ? "on" : ""}" onclick="openProfile('${k}')">${t(k)}</button>`).join("")}</div>${body}`,
+        );
+      }
+      function saveProfile() {
+        const name = $("#un").value.trim();
+        if (!name) return toast(t("fill"), "alert-circle");
+        st.user = { name, phone: $("#up").value.trim() };
+        DB.set("user", st.user);
+        redraw();
+        toast(t("saved"));
+      }
+      function logout() {
+        st.user = null;
+        DB.set("user", null);
+        closeLayer();
+        redraw();
+      }
+      function langPicker() {
+        modal(
+          `<h3><span>${D.uz.chooseLang} / ${D.ru.chooseLang} / ${D.en.chooseLang}</span></h3><div class="menu">${[
+            ["uz", "O'zbekcha"],
+            ["ru", "Русский"],
+            ["en", "English"],
+          ]
+            .map(
+              ([v, n]) =>
+                `<button class="btn sec" onclick="setLang('${v}');closeLayer()">${ico("globe")}${n}</button>`,
+            )
+            .join("")}</div>`,
+        );
+      }
+
+      /* ===== START: har sahifa oxirida boot() chaqiriladi ===== */
+      function boot() {
+        applyTheme();
+        document.documentElement.lang = st.lang || "uz";
+        redraw();
+        if (!st.lang) langPicker();
+      }
+
+      /* Faqat shu sahifaga tegishli qism: katalog */
+      function renderPage() {
+        const cats = [
+          "all",
+          ...new Set(st.products.map((p) => p.cat).filter(Boolean)),
+        ];
+        window._cats = cats;
+        $("#tabs").innerHTML = cats
+          .map(
+            (k, i) =>
+              `<button class="tab ${st.cat === k ? "on" : ""}" onclick="st.cat=_cats[${i}];renderPage()">${esc(k === "all" ? t("all") : k)}</button>`,
+          )
+          .join("");
+        $("#tool").innerHTML =
+          `<select onchange="st.sort=this.value;renderGrid()" aria-label="sort">${[
+            ["new", "newest"],
+            ["asc", "asc"],
+            ["desc", "desc2"],
+            ["disc", "bigD"],
+          ]
+            .map(
+              ([v, k]) =>
+                `<option value="${v}" ${st.sort === v ? "selected" : ""}>${t(k)}</option>`,
+            )
+            .join("")}</select>
+  <select onchange="st.onlyD=this.value==='1';renderGrid()" aria-label="filter"><option value="0">${t("allP")}</option><option value="1" ${st.onlyD ? "selected" : ""}>${t("onlyD")}</option></select>`;
+        renderGrid();
+      }
+      function renderGrid() {
+        const q = st.q.toLowerCase().trim();
+        const l = st.products.filter(
+          (p) =>
+            (st.cat === "all" || p.cat === st.cat) &&
+            (!st.onlyD || pct(p)) &&
+            (p.name + " " + (p.desc || "")).toLowerCase().includes(q),
+        );
+        l.sort(
+          {
+            new: (a, b) => b.at - a.at,
+            asc: (a, b) => cur(a) - cur(b),
+            desc: (a, b) => cur(b) - cur(a),
+            disc: (a, b) => pct(b) - pct(a),
+          }[st.sort],
+        );
+        const g = $("#grid");
+        if (!l.length) {
+          g.style.display = "block";
+          g.innerHTML = `<div class="empty">${ico("package-search")}<h2>${t("nf")}</h2><p>${t("nfSub")}</p>${st.seller ? `<br><button class="btn" onclick="productForm()">${ico("plus")}${t("addP")}</button>` : ""}</div>`;
+          return icons();
+        }
+        g.style.display = "";
+        g.innerHTML = l
+          .map(
+            (p) => `<article class="pc">
+    ${pct(p) ? `<span class="off">-${pct(p)}%</span>` : ""}
+    ${canDel(p) ? `<button class="del" onclick="delP('${p.id}')" aria-label="delete">${ico("trash-2")}</button>` : ""}
+    ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : `<div class="ph">${ico("image")}</div>`}
+    <div class="pb"><div class="pn">${esc(p.name)}</div>
+    ${p.byName ? `<div class="by">${t("by")}: ${esc(p.byName)}</div>` : ""}
+    <div class="pp"><b>${money(cur(p))}</b>${pct(p) ? `<s>${money(p.price)}</s>` : ""}</div>
+    <button class="btn sm full" style="margin-top:auto" onclick="addCart('${p.id}')">${ico("shopping-cart")}${t("add")}</button></div></article>`,
+          )
+          .join("");
+        icons();
+      }
+      boot();
+    </script>
+  </body>
+</html>
