@@ -12,42 +12,48 @@
       href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-       <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-       
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <style>
       :root {
-        --bg: #f3f6f4;
-        --card: #fff;
-        --tx: #122019;
-        --mut: #617268;
-        --bd: #e0e8e4;
-        --pri: #0f8f6b;
-        --pri2: #0b6f53;
-        --soft: #e4f4ee;
-        --sale: #e5484d;
-        --gold: #f2b134;
+        --bg: #ffffff;
+        --card: #f8f1f1;
+        --tx: #000000;
+        --mut: #8a7766;
+        --bd: #eadfd2;
+        --pri: orange;
+        --pri2: #bf5a00;
+        --on: #fff;
+        --soft: #fdebd8;
+        --sale: #d92d3a;
         --sh:
-          0 1px 2px rgba(16, 40, 32, 0.06), 0 8px 24px rgba(16, 40, 32, 0.06);
+          0 1px 2px rgba(60, 35, 10, 0.06), 0 8px 24px rgba(60, 35, 10, 0.07);
         --nav: 64px;
+        --hh: 64px;
       }
       [data-theme="dark"] {
-        --bg: #0d1412;
-        --card: #16201d;
-        --tx: #e8f1ed;
-        --mut: #8da39a;
-        --bd: #25332e;
-        --pri: #2cc49a;
-        --pri2: #5fe0bb;
-        --soft: #193029;
-        --sale: #ff6b70;
+        --bg: black;
+        --card: #211a13;
+        --tx: white;
+        --mut: #aa9783;
+        --bd: #35291e;
+        --pri: #ff9b3d;
+        --pri2: #ffb36a;
+        --on: #1a1209;
+        --soft: #3a2a18;
+        --sale: #cf0f16;
         --sh: 0 1px 2px rgba(0, 0, 0, 0.4);
       }
       * {
         box-sizing: border-box;
         margin: 0;
+        scrollbar-width: none;
       }
       html {
         -webkit-text-size-adjust: 100%;
+        scrollbar-width: none;
+      }
+      ::-webkit-scrollbar {
+        display: none;
       }
       body {
         font-family: Onest, system-ui, sans-serif;
@@ -88,6 +94,40 @@
         margin: auto;
         padding: 0 16px;
       }
+      .net-bar {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 16px;
+        background: var(--sale);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .net-bar.show {
+        display: flex;
+      }
+      .net-bar .net-l {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .net-retry {
+        height: 30px;
+        padding: 0 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .net-retry:hover {
+        background: rgba(255, 255, 255, 0.32);
+      }
       header {
         position: sticky;
         top: 0;
@@ -108,6 +148,11 @@
         font-weight: 700;
         font-size: 18px;
         white-space: nowrap;
+        max-width: 50vw;
+      }
+      .logo span {
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .logo svg {
         color: var(--pri);
@@ -125,6 +170,9 @@
         left: 12px;
         top: 11px;
         color: var(--mut);
+      }
+      .srch input {
+        padding-left: 40px;
       }
       .acts {
         display: flex;
@@ -161,6 +209,9 @@
         place-items: center;
         padding: 0 5px;
       }
+      .badge[hidden] {
+        display: none;
+      }
       .btn {
         display: inline-flex;
         align-items: center;
@@ -170,12 +221,15 @@
         padding: 0 18px;
         border-radius: 12px;
         background: var(--pri);
-        color: #fff;
+        color: var(--on);
         font-weight: 600;
         white-space: nowrap;
       }
       .btn:hover {
         background: var(--pri2);
+      }
+      .btn:disabled {
+        opacity: 0.6;
       }
       .btn.sec {
         background: var(--bg);
@@ -190,28 +244,22 @@
       .btn.full {
         width: 100%;
       }
-      .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        height: 30px;
-        padding: 0 10px;
-        border-radius: 999px;
-        background: var(--soft);
-        color: var(--pri);
-        font-size: 13px;
-        font-weight: 600;
-      }
       .avatar {
         width: 42px;
         height: 42px;
         border-radius: 50%;
         background: var(--pri);
-        color: #fff;
+        color: var(--on);
         font-weight: 700;
         display: grid;
         place-items: center;
         flex-shrink: 0;
+        overflow: hidden;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
       input,
       select,
@@ -228,17 +276,27 @@
         padding: 10px 12px;
         resize: vertical;
       }
-      .srch input {
-        padding-left: 40px;
+      select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 40px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        background: var(--bg)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a08c78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+          no-repeat right 14px center/16px;
       }
       .tabs {
         display: flex;
         gap: 8px;
         overflow-x: auto;
         padding: 16px 0 4px;
-        scrollbar-width: none;
       }
       .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         white-space: nowrap;
         padding: 9px 16px;
         border-radius: 999px;
@@ -246,20 +304,23 @@
         border: 1px solid var(--bd);
         font-weight: 500;
       }
+      .tab svg {
+        width: 18px;
+        height: 18px;
+      }
       .tab.on {
         background: var(--pri);
         border-color: var(--pri);
-        color: #fff;
+        color: var(--on);
       }
       .tool {
         display: flex;
         gap: 10px;
         padding: 12px 0;
-        flex-wrap: wrap;
       }
       .tool select {
-        width: auto;
-        min-width: 170px;
+        flex: 0 1 220px;
+        min-width: 0;
       }
       .grid {
         display: grid;
@@ -276,12 +337,9 @@
         flex-direction: column;
         position: relative;
         min-width: 0;
-        transition: transform 0.15s;
+        cursor: pointer;
       }
-      .pc:hover {
-        transform: translateY(-2px);
-      }
-      .pc img,
+      .pc img.pi,
       .ph {
         width: 100%;
         aspect-ratio: 1;
@@ -310,8 +368,22 @@
         word-break: break-word;
       }
       .by {
+        display: flex;
+        align-items: center;
+        gap: 6px;
         color: var(--mut);
         font-size: 12px;
+        min-width: 0;
+      }
+      .by .avatar {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+      }
+      .by span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .pp {
         display: flex;
@@ -368,7 +440,7 @@
       .ov {
         position: fixed;
         inset: 0;
-        background: rgba(5, 15, 11, 0.55);
+        background: rgba(20, 10, 0, 0.55);
         z-index: 40;
         display: flex;
         align-items: center;
@@ -402,8 +474,16 @@
       }
       .r2 {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 10px;
+        align-items: stretch;
+      }
+      .r2 > .btn {
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        padding: 0 14px;
+        box-sizing: border-box;
       }
       .pv {
         width: 100%;
@@ -414,6 +494,7 @@
         place-items: center;
         color: var(--mut);
         border: 1px dashed var(--bd);
+        margin-bottom: 10px;
       }
       .keyic {
         width: 64px;
@@ -425,17 +506,20 @@
         place-items: center;
         margin: 0 auto 12px;
       }
+      .keyic.warn {
+        background: rgba(217, 45, 58, 0.14);
+        color: var(--sale);
+      }
       .keyic svg {
         width: 30px;
         height: 30px;
       }
       .code {
         text-align: center;
-        font-size: 22px;
+        font-size: 20px;
         font-weight: 700;
-        letter-spacing: 0.2em;
-        height: 54px;
-        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        height: 52px;
       }
       .hint {
         color: var(--mut);
@@ -450,38 +534,31 @@
         text-align: center;
         min-height: 22px;
         margin: 8px 0;
+        font-size: 14px;
       }
-      .shake {
-        animation: sh 0.35s;
-      }
-      @keyframes sh {
-        25% {
-          transform: translateX(-8px);
-        }
-        75% {
-          transform: translateX(8px);
-        }
+      .cov {
+        position: fixed;
+        inset: var(--hh) 0 0 0;
+        z-index: 15;
+        background: rgba(9, 9, 9, 0.45);
       }
       .dr {
         position: fixed;
-        top: 0;
+        top: var(--hh);
         right: 0;
         bottom: 0;
-        width: 100%;
-        max-width: 420px;
+        width: min(100%, 420px);
         background: var(--card);
-        z-index: 41;
+        z-index: 16;
         display: flex;
         flex-direction: column;
         box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
-      }
-      .dr > div {
-        padding: 16px;
       }
       .dh {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        padding: 12px 16px;
         border-bottom: 1px solid var(--bd);
         font-weight: 700;
         font-size: 18px;
@@ -492,6 +569,11 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
+        padding: 16px;
+      }
+      .df {
+        padding: 16px;
+        border-top: 1px solid var(--bd);
       }
       .ci {
         display: flex;
@@ -550,10 +632,37 @@
         border-bottom: 1px solid var(--bd);
         font-size: 14px;
       }
-      .menu {
+      .pav {
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .pav .avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 28px;
+      }
+      .sbox {
+        background: var(--soft);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .seller-badge {
+        display: inline-flex;
+        align-items: center;
         gap: 8px;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.25;
+        vertical-align: middle;
+      }
+      .seller-badge svg.lucide {
+        width: 22px;
+        height: 22px;
+        color: var(--pri);
+        display: block;
       }
       .bn {
         display: none;
@@ -580,13 +689,6 @@
         gap: 8px;
         align-items: center;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-        animation: in 0.2s ease;
-      }
-      @keyframes in {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
       }
       @media (max-width: 700px) {
         body {
@@ -608,7 +710,7 @@
           flex: 1 1 100%;
           max-width: none;
         }
-        .hide-m {
+        .hm {
           display: none;
         }
         .grid {
@@ -622,8 +724,7 @@
           font-size: 15px;
         }
         .tool select {
-          flex: 1;
-          min-width: 0;
+          flex: 1 1 0;
         }
         .ov {
           align-items: flex-end;
@@ -647,7 +748,6 @@
           border-top: 1px solid var(--bd);
           z-index: 30;
         }
-        .bn a,
         .bn button {
           display: flex;
           flex-direction: column;
@@ -666,11 +766,15 @@
           top: 6px;
           right: calc(50% - 26px);
         }
+        .cov,
+        .dr {
+          bottom: calc(var(--nav) + env(safe-area-inset-bottom));
+        }
         #toasts {
           bottom: calc(var(--nav) + 14px);
         }
-        .acts .cart-t,
-        .acts .user-t {
+        .ct,
+        .ut {
           display: none;
         }
       }
@@ -683,255 +787,26 @@
     </style>
   </head>
   <body>
-    <header><div class="wrap hd " style="padding: 10px;" id="hd"></div></header>
+    <div class="net-bar" id="netBar" role="status" aria-live="polite">
+      <div class="net-l">
+        <i data-lucide="wifi-off"></i>
+        <span>Wi-Fi yoki internet aloqasi yo'q. Ulanishni tekshiring.</span>
+      </div>
+      <button type="button" class="net-retry" onclick="checkNet(true)">
+        <i data-lucide="refresh-cw"></i>
+        <span>Qayta tekshirish</span>
+      </button>
+    </div>
+    <header><div class="wrap hd" id="hd" style="padding: 10px;"></div></header>
     <main class="wrap">
-      <div class="tabs " id="tabs"></div>
+      <div class="tabs" id="tabs"></div>
       <div class="tool" id="tool"></div>
       <div class="grid" id="grid"></div>
     </main>
+    <nav class="bn" id="bn"></nav>
     <div id="layer"></div>
     <div id="toasts"></div>
     <script>
-      /* ===== onam do'koni: umumiy yadro (barcha sahifalar ulaydi) ===== */
-      const CONFIG = {
-        SHOP: "Online Do'kon",
-        CUR: "so'm",
-        PHONE: "+998 90 000 00 00",
-        BOT: "YOUR_BOT_USERNAME",
-        ENDPOINT: "/api/order",
-        /* KODLAR: kim shu kodni kiritsa, saytga tovar joylay oladi. owner:1 = hamma tovarni o'chira oladi */
-        CODES: {
-        FOODCITY2026: { name: "Onam", owner: 1 },
-          SOTUVCHI1: { name: "Sotuvchi 1" },
-          SOTUVCHI2: { name: "Sotuvchi 2" },
-        },
-      };
-      const DB = {
-        get(k, d) {
-          try {
-            const v = localStorage.getItem("ob_" + k);
-            return v ? JSON.parse(v) : d;
-          } catch {
-            return d;
-          }
-        },
-        set(k, v) {
-          try {
-            localStorage.setItem("ob_" + k, JSON.stringify(v));
-          } catch {
-            toast(t("full"), "alert-triangle");
-          }
-        },
-      };
-      const D = {
-        uz: {
-          all: "Hammasi",
-          search: "Mahsulot qidirish",
-          login: "Kirish",
-          logout: "Chiqish",
-          cart: "Savat",
-          add: "Savatga",
-          nf: "Mahsulotlar topilmadi",
-          nfSub: "Bu bo'limda hozircha mahsulot yo'q.",
-          addP: "Mahsulot qo'shish",
-          name: "Nomi",
-          price: "Asl narx",
-          sale: "Chegirmali narx",
-          cat: "Bo'lim",
-          desc: "Tavsif",
-          upload: "Rasm yuklash",
-          imgUrl: "yoki rasm havolasi",
-          save: "Saqlash",
-          cancel: "Bekor qilish",
-          total: "Jami",
-          checkout: "Buyurtma berish",
-          empty: "Savat bo'sh",
-          sent: "Buyurtma yuborildi",
-          sentTg: "Telegram ochildi: xabarni yuboring",
-          profile: "Profil",
-          orders: "Buyurtmalar",
-          settings: "Sozlamalar",
-          lang: "Til",
-          theme: "Tun rejimi",
-          phone: "Telefon",
-          fname: "Ism",
-          comment: "Izoh",
-          del: "O'chirildi",
-          needLogin: "Buyurtma uchun avval kiring",
-          noOrd: "Buyurtmalar yo'q",
-          chooseLang: "Tilni tanlang",
-          added: "Savatga qo'shildi",
-          saved: "Saqlandi",
-          fill: "Nom va narxni to'ldiring",
-          full: "Xotira to'ldi: rasm kichikroq bo'lsin",
-          hi: "Xush kelibsiz",
-          disc: "Chegirma",
-          sure: "O'chirilsinmi?",
-          code: "Kod",
-          codeT: "Sotuvchi kodi",
-          codeH: "Kodni kiriting: shundan so'ng saytga mahsulot joylay olasiz.",
-          codeBad: "Kod noto'g'ri. Qayta tekshiring.",
-          codeOk: "Sotuvchi rejimi yoqildi",
-          seller: "Siz sotuvchisiz",
-          exit: "Sotuvchidan chiqish",
-          enter: "Tasdiqlash",
-          home: "Asosiy",
-          newest: "Yangilari",
-          asc: "Arzonroq",
-          desc2: "Qimmatroq",
-          bigD: "Chegirma ko'p",
-          onlyD: "Faqat chegirmali",
-          allP: "Barcha mahsulotlar",
-          newB: "Yangi",
-          inS: "Mavjud",
-          call: "Qo'ng'iroq qilish",
-          by: "Sotuvchi",
-        },
-        ru: {
-          all: "Все",
-          search: "Поиск товаров",
-          login: "Войти",
-          logout: "Выйти",
-          cart: "Корзина",
-          add: "В корзину",
-          nf: "Товары не найдены",
-          nfSub: "В этом разделе пока нет товаров.",
-          addP: "Добавить товар",
-          name: "Название",
-          price: "Цена",
-          sale: "Цена со скидкой",
-          cat: "Раздел",
-          desc: "Описание",
-          upload: "Загрузить фото",
-          imgUrl: "или ссылка на фото",
-          save: "Сохранить",
-          cancel: "Отмена",
-          total: "Итого",
-          checkout: "Оформить заказ",
-          empty: "Корзина пуста",
-          sent: "Заказ отправлен",
-          sentTg: "Открыт Telegram: отправьте сообщение",
-          profile: "Профиль",
-          orders: "Заказы",
-          settings: "Настройки",
-          lang: "Язык",
-          theme: "Тёмная тема",
-          phone: "Телефон",
-          fname: "Имя",
-          comment: "Комментарий",
-          del: "Удалено",
-          needLogin: "Сначала войдите, чтобы заказать",
-          noOrd: "Заказов нет",
-          chooseLang: "Выберите язык",
-          added: "Добавлено в корзину",
-          saved: "Сохранено",
-          fill: "Заполните название и цену",
-          full: "Память заполнена: уменьшите фото",
-          hi: "Добро пожаловать",
-          disc: "Скидка",
-          sure: "Удалить?",
-          code: "Код",
-          codeT: "Код продавца",
-          codeH: "Введите код, и вы сможете размещать товары на сайте.",
-          codeBad: "Неверный код. Проверьте и повторите.",
-          codeOk: "Режим продавца включён",
-          seller: "Вы продавец",
-          exit: "Выйти из режима продавца",
-          enter: "Подтвердить",
-          home: "Главная",
-          newest: "Новинки",
-          asc: "Дешевле",
-          desc2: "Дороже",
-          bigD: "Больше скидка",
-          onlyD: "Только со скидкой",
-          allP: "Все товары",
-          newB: "Новинка",
-          inS: "В наличии",
-          call: "Позвонить",
-          by: "Продавец",
-        },
-        en: {
-          all: "All",
-          search: "Search products",
-          login: "Sign in",
-          logout: "Sign out",
-          cart: "Cart",
-          add: "Add",
-          nf: "No products found",
-          nfSub: "There are no products in this section yet.",
-          addP: "Add product",
-          name: "Name",
-          price: "Original price",
-          sale: "Sale price",
-          cat: "Section",
-          desc: "Description",
-          upload: "Upload image",
-          imgUrl: "or image URL",
-          save: "Save",
-          cancel: "Cancel",
-          total: "Total",
-          checkout: "Place order",
-          empty: "Your cart is empty",
-          sent: "Order sent",
-          sentTg: "Telegram opened: send the message",
-          profile: "Profile",
-          orders: "Orders",
-          settings: "Settings",
-          lang: "Language",
-          theme: "Dark mode",
-          phone: "Phone",
-          fname: "Name",
-          comment: "Comment",
-          del: "Deleted",
-          needLogin: "Sign in to place an order",
-          noOrd: "No orders yet",
-          chooseLang: "Choose your language",
-          added: "Added to cart",
-          saved: "Saved",
-          fill: "Fill in name and price",
-          full: "Storage full: use a smaller image",
-          hi: "Welcome",
-          disc: "Discount",
-          sure: "Delete?",
-          code: "Code",
-          codeT: "Seller code",
-          codeH: "Enter the code to start posting products on the site.",
-          codeBad: "Wrong code. Check it and try again.",
-          codeOk: "Seller mode is on",
-          seller: "You are a seller",
-          exit: "Leave seller mode",
-          enter: "Confirm",
-          home: "Home",
-          newest: "Newest",
-          asc: "Price: low to high",
-          desc2: "Price: high to low",
-          bigD: "Biggest discount",
-          onlyD: "Discounted only",
-          allP: "All products",
-          newB: "New",
-          inS: "In stock",
-          call: "Call us",
-          by: "Seller",
-        },
-      };
-      const st = {
-        lang: DB.get("lang", null),
-        theme: DB.get(
-          "theme",
-          matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light",
-        ),
-        products: DB.get("products", []),
-        cart: DB.get("cart", {}),
-        user: DB.get("user", null),
-        orders: DB.get("orders", []),
-        seller: DB.get("seller", null),
-        cat: "all",
-        q: "",
-        sort: "new",
-        onlyD: false,
-      };
-      if (st.seller && !CONFIG.CODES[st.seller.code]) st.seller = null;
-      const t = (k) => D[st.lang || "uz"][k] ?? D.uz[k] ?? k;
       const $ = (s) => document.querySelector(s);
       const esc = (s) =>
         String(s ?? "").replace(
@@ -945,467 +820,622 @@
               "'": "&#39;",
             })[c],
         );
-      const money = (n) =>
-        Number(n)
-          .toLocaleString("ru-RU")
-          .replace(/\u00a0/g, " ") +
-        " " +
-        CONFIG.CUR;
-      const ico = (n, c = "") => `<i data-lucide="${n}" class="${c}"></i>`;
-      const icons = () => window.lucide && lucide.createIcons();
-      const cur = (p) => (p.sale && p.sale < p.price ? p.sale : p.price);
-      const pct = (p) =>
-        p.sale && p.sale < p.price
-          ? Math.round((1 - p.sale / p.price) * 100)
-          : 0;
-      const cartCount = () => Object.values(st.cart).reduce((a, b) => a + b, 0);
-      const redraw = () => {
-        header();
-        window.renderPage && renderPage();
+      const CATS = [
+        ["all", "Hammasi", "layout-grid"],
+        ["Yangi yil", "Yangi yil", "snowflake"],
+        ["Kanstovar", "Kanstovar", "pencil"],
+        ["Aksessuar", "Aksessuarlar", "gem"],
+        ["Sovg'a", "Sovg'alar", "gift"],
+        ["O'yinchoq", "O'yinchoqlar", "puzzle"],
+        ["Bezak", "Bezaklar", "sparkles"],
+        ["Maktab", "Maktab", "backpack"],
+      ];
+
+      const store = {
+        get(k, d) {
+          try {
+            const v = JSON.parse(localStorage.getItem(k) || "null");
+            return v === null ? d : v;
+          } catch {
+            return d;
+          }
+        },
+        set(k, v) {
+          localStorage.setItem(k, JSON.stringify(v));
+        },
       };
 
-      function toast(msg, icon = "check-circle-2") {
+      const S = {
+        me: null,
+        p: null,
+        prods: store.get("dokon_prods", []),
+        orders: store.get("dokon_orders", []),
+        cfg: store.get("dokon_cfg", { shop_name: "Online Do'kon", phone: "" }),
+        cat: 0,
+        q: "",
+        sort: "new",
+        dis: false,
+        cart: store.get("cart", {}),
+        online: navigator.onLine !== false,
+        theme:
+          localStorage.getItem("theme") ||
+          (matchMedia("(prefers-color-scheme:dark)").matches
+            ? "dark"
+            : "light"),
+      };
+
+      const ico = (n) => `<i data-lucide="${n}"></i>`,
+        ic = () => lucide.createIcons();
+      const money = (n) =>
+        Number(n || 0)
+          .toLocaleString("ru-RU")
+          .replace(/\u00a0/g, " ") + " so'm";
+      const cur = (p) => p.sale || p.price,
+        pct = (p) => (p.sale ? Math.round((1 - p.sale / p.price) * 100) : 0);
+      const cc = () => Object.values(S.cart).reduce((a, b) => a + b, 0);
+      const av = (p) =>
+        p?.avatar_url
+          ? `<img src="${esc(p.avatar_url)}" alt="">`
+          : esc((p?.full_name?.[0] || "F").toUpperCase());
+      const can = (p) => Boolean(S.me && p.seller_id === S.me.id);
+      const splitName = (full) => {
+        const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
+        return { fn: parts[0] || "", ln: parts.slice(1).join(" ") };
+      };
+      const normCode = (v) => String(v || "").trim().toLowerCase();
+
+      function getUsedCodes() {
+        const arr = store.get("dokon_used_codes", []);
+        return Array.isArray(arr) ? arr : [];
+      }
+      function saveUsedCode(codeNorm, userId) {
+        const list = getUsedCodes();
+        if (!list.some((x) => x.code === codeNorm)) {
+          list.push({ code: codeNorm, user_id: userId });
+          store.set("dokon_used_codes", list);
+        }
+      }
+
+      function toast(m, i = "check-circle-2") {
         const e = document.createElement("div");
         e.className = "ts";
-        e.innerHTML = ico(icon) + `<span>${esc(msg)}</span>`;
+        e.innerHTML = ico(i) + `<span>${esc(m)}</span>`;
         $("#toasts").appendChild(e);
-        icons();
-        setTimeout(() => e.remove(), 2600);
+        ic();
+        setTimeout(() => e.remove(), 2800);
       }
-      function applyTheme() {
-        document.documentElement.dataset.theme = st.theme;
-        DB.set("theme", st.theme);
+      function modal(h) {
+        $("#layer").innerHTML =
+          `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true">${h}</div></div>`;
+        $("#ov").onclick = (e) => {
+          if (e.target.id === "ov") closeL();
+        };
+        ic();
       }
+      const closeL = () => ($("#layer").innerHTML = "");
+      const head = (t) =>
+        `<h3><span>${t}</span><button type="button" class="ib" onclick="closeL()" aria-label="Yopish">${ico("x")}</button></h3>`;
       function flip() {
-        st.theme = st.theme === "dark" ? "light" : "dark";
-        applyTheme();
-        redraw();
+        S.theme = S.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", S.theme);
+        document.documentElement.dataset.theme = S.theme;
+        hd();
       }
-      function setLang(l) {
-        st.lang = l;
-        DB.set("lang", l);
-        document.documentElement.lang = l;
-        redraw();
-      }
-      function modal(html) {
-        $("#layer").innerHTML =
-          `<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true">${html}</div></div>`;
-        $("#ov").onclick = (e) => {
-          if (e.target.id === "ov" && st.lang) closeLayer();
-        };
-        icons();
-      }
-      function closeLayer() {
-        $("#layer").innerHTML = "";
-      }
-      const head = (title) =>
-        `<h3><span>${title}</span><button class="ib" onclick="closeLayer()" aria-label="close">${ico("x")}</button></h3>`;
-
-      /* ===== HEADER + pastki navigatsiya (telefonda) ===== */
-      function header() {
-        const u = st.user,
-          s = st.seller,
-          page = location.pathname.split("/").pop() || "index.html";
-        $("#hd").innerHTML =
-          `<a class="logo" href="index.html">${ico("store")}<span>${esc(CONFIG.SHOP)}</span></a>
-  <div class="srch">${ico("search")}<input id="q" placeholder="${t("search")}" value="${esc(st.q)}" oninput="st.q=this.value;window.renderGrid&&renderGrid()"></div>
-  <div class="acts">
-    ${s ? `<button class="btn sm" onclick="productForm()">${ico("plus")}<span class="hide-m">${t("addP")}</span></button>` : ""}
-    <button class="btn sm sec" onclick="codeForm()">${ico("key-round")}<span class="hide-m">${s ? esc(s.name) : t("code")}</span></button>
-    <button class="ib" onclick="flip()" aria-label="theme">${ico(st.theme === "dark" ? "sun" : "moon")}</button>
-    <button class="ib cart-t" onclick="openCart()" aria-label="${t("cart")}">${ico("shopping-cart")}<span class="badge" ${cartCount() ? "" : "hidden"}>${cartCount()}</span></button>
-    ${u ? `<button class="avatar user-t" onclick="openProfile('profile')">${esc((u.name[0] || "?").toUpperCase())}</button>` : `<button class="btn user-t" onclick="loginForm()">${ico("log-in")}<span>${t("login")}</span></button>`}
-  </div>`;
-        let bn = $("#bn");
-        if (!bn) {
-          bn = document.createElement("nav");
-          bn.id = "bn";
-          bn.className = "bn";
-          document.body.appendChild(bn);
-        }
-        bn.innerHTML = `<a href="index.html" class="${page === "index.html" ? "on" : ""}">${ico("house")}<span>${t("home")}</span></a>
-  <button onclick="openCart()">${ico("shopping-cart")}<span>${t("cart")}</span><span class="badge" ${cartCount() ? "" : "hidden"}>${cartCount()}</span></button>
-  <button onclick="codeForm()" class="${s ? "on" : ""}">${ico("key-round")}<span>${s ? esc(s.name) : t("code")}</span></button>
-  <button onclick="${u ? "openProfile('profile')" : "loginForm()"}">${ico("user-round")}<span>${u ? esc(u.name.split(" ")[0]) : t("login")}</span></button>`;
-        icons();
-      }
-      function updateBadge() {
+      const saveCart = () => {
+        store.set("cart", S.cart);
+        badge();
+      };
+      const badge = () =>
         document.querySelectorAll(".badge").forEach((b) => {
-          b.textContent = cartCount();
-          b.hidden = !cartCount();
+          b.textContent = cc();
+          b.hidden = !cc();
         });
+      const sz = () =>
+        document.documentElement.style.setProperty(
+          "--hh",
+          $("header").offsetHeight + "px",
+        );
+
+      /* ===== WI-FI / INTERNET NAZORATI ===== */
+      function showOfflineModal() {
+        modal(`${head("Aloqa uzildi")}
+<div class="keyic warn">${ico("wifi-off")}</div>
+<p class="hint">Wi-Fi yoki mobil internet ishlamayapti. Ulanishni tekshiring.</p>
+<div class="r2">
+  <button type="button" class="btn sec full" onclick="closeL()">Yopish</button>
+  <button type="button" class="btn full" onclick="checkNet(true)">${ico("refresh-cw")}Tekshirish</button>
+</div>`);
       }
 
-      /* ===== KOD OYNASI ===== */
-      function codeForm() {
-        if (st.seller) {
-          return modal(`${head(t("codeT"))}<div class="keyic">${ico("badge-check")}</div>
-  <p class="hint"><b>${t("seller")}: ${esc(st.seller.name)}</b></p>
-  <div class="menu"><button class="btn full" onclick="closeLayer();productForm()">${ico("plus")}${t("addP")}</button>
-  <button class="btn sec full" onclick="sellerOut()">${ico("log-out")}${t("exit")}</button></div>`);
+      function setNetStatus(isUp) {
+        const wasUp = S.online;
+        S.online = Boolean(isUp);
+        const bar = $("#netBar");
+        if (bar) bar.classList.toggle("show", !S.online);
+        ic();
+        sz();
+
+        if (!S.online && wasUp) {
+          toast("Wi-Fi yoki internet ishlamayapti", "wifi-off");
+          showOfflineModal();
+        } else if (S.online && !wasUp) {
+          if ($("#ov")) closeL();
+          toast("Internet aloqasi tiklandi", "wifi");
         }
-        modal(`${head(t("codeT"))}<div class="keyic">${ico("key-round")}</div><p class="hint">${t("codeH")}</p>
-  <input id="cd" class="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${t("code")}">
-  <p class="err" id="ce"></p>
-  <button class="btn full" onclick="checkCode()">${ico("check")}${t("enter")}</button>`);
-        const i = $("#cd");
-        i.focus();
-        i.onkeydown = (e) => {
-          if (e.key === "Enter") checkCode();
-        };
-      }
-      function checkCode() {
-        const i = $("#cd"),
-          v = i.value.trim().toUpperCase(),
-          c = CONFIG.CODES[v];
-        if (!c) {
-          $("#ce").textContent = t("codeBad");
-          i.classList.remove("shake");
-          void i.offsetWidth;
-          i.classList.add("shake");
-          return;
-        }
-        st.seller = { code: v, name: c.name, owner: !!c.owner };
-        DB.set("seller", st.seller);
-        closeLayer();
-        redraw();
-        toast(t("codeOk"), "badge-check");
-      }
-      function sellerOut() {
-        st.seller = null;
-        DB.set("seller", null);
-        closeLayer();
-        redraw();
       }
 
-      /* ===== TOVAR JOYLASH (faqat sotuvchi) ===== */
-      function productForm() {
-        if (!st.seller) return codeForm();
-        modal(`${head(t("addP"))}
-  <div class="fl"><div class="pv" id="pv">${ico("image")}</div>
-  <div class="r2"><label class="btn sec sm" style="cursor:pointer">${ico("upload")}${t("upload")}<input type="file" accept="image/*" id="pf" hidden></label><input id="pu" placeholder="${t("imgUrl")}"></div></div>
-  <label class="fl">${t("name")}<input id="pn"></label>
-  <div class="r2"><label class="fl">${t("price")}<input id="pr" type="number" min="0" inputmode="numeric"></label><label class="fl">${t("sale")}<input id="ps" type="number" min="0" inputmode="numeric"></label></div>
-  <p id="pa" style="margin:-4px 0 12px;color:var(--sale);font-weight:600"></p>
-  <label class="fl">${t("cat")}<input id="pc" list="cl" autocomplete="off"><datalist id="cl">${[...new Set(st.products.map((p) => p.cat).filter(Boolean))].map((c) => `<option value="${esc(c)}">`).join("")}</datalist></label>
-  <label class="fl">${t("desc")}<textarea id="pd"></textarea></label>
-  <div class="r2"><button class="btn sec" onclick="closeLayer()">${t("cancel")}</button><button class="btn" onclick="saveP()">${ico("check")}${t("save")}</button></div>`);
-        window._img = "";
-        const prev = (s) => {
-          window._img = s;
-          $("#pv").style.backgroundImage = `url("${s}")`;
-          $("#pv").innerHTML = "";
-        };
-        $("#pu").oninput = (e) => prev(e.target.value.trim());
-        $("#pf").onchange = (e) => {
-          const f = e.target.files[0];
-          if (!f) return;
-          const r = new FileReader();
-          r.onload = () => {
-            const im = new Image();
-            im.onload = () => {
-              const k = Math.min(1, 640 / Math.max(im.width, im.height)),
-                c = document.createElement("canvas");
-              c.width = im.width * k;
-              c.height = im.height * k;
-              c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-              prev(c.toDataURL("image/jpeg", 0.78));
-            };
-            im.src = r.result;
-          };
-          r.readAsDataURL(f);
-        };
-        $("#pr").oninput = $("#ps").oninput = () => {
-          const a = +$("#pr").value,
-            b = +$("#ps").value;
-          $("#pa").textContent =
-            a && b && b < a
-              ? `${t("disc")}: -${Math.round((1 - b / a) * 100)}%`
-              : "";
-        };
-      }
-      function saveP() {
-        const name = $("#pn").value.trim(),
-          price = +$("#pr").value,
-          sale = +$("#ps").value || 0;
-        if (!name || !price) return toast(t("fill"), "alert-circle");
-        st.products.unshift({
-          id: "p" + Date.now(),
-          name,
-          price,
-          sale,
-          cat: $("#pc").value.trim(),
-          desc: $("#pd").value.trim(),
-          img: window._img || "",
-          at: Date.now(),
-          by: st.seller.code,
-          byName: st.seller.name,
-        });
-        DB.set("products", st.products);
-        closeLayer();
-        redraw();
-        toast(t("saved"));
-      }
-      function delP(id) {
-        if (!confirm(t("sure"))) return;
-        st.products = st.products.filter((p) => p.id !== id);
-        delete st.cart[id];
-        DB.set("products", st.products);
-        DB.set("cart", st.cart);
-        redraw();
-        updateBadge();
-        toast(t("del"), "trash-2");
-      }
-      const canDel = (p) =>
-        st.seller && (st.seller.owner || p.by === st.seller.code);
-
-      /* ===== SAVAT / BUYURTMA ===== */
-      function addCart(id) {
-        st.cart[id] = (st.cart[id] || 0) + 1;
-        DB.set("cart", st.cart);
-        updateBadge();
-        toast(t("added"), "shopping-cart");
-      }
-      function qty(id, d) {
-        st.cart[id] = (st.cart[id] || 0) + d;
-        if (st.cart[id] <= 0) delete st.cart[id];
-        DB.set("cart", st.cart);
-        updateBadge();
-        openCart();
-      }
-      const cartItems = () =>
-        Object.entries(st.cart)
-          .map(([id, n]) => ({ p: st.products.find((x) => x.id === id), n }))
-          .filter((x) => x.p);
-      function openCart() {
-        const items = cartItems(),
-          sum = items.reduce((a, x) => a + cur(x.p) * x.n, 0);
-        $("#layer").innerHTML =
-          `<div class="ov" id="ov" style="justify-content:flex-end;padding:0;align-items:stretch"><aside class="dr">
-  <div class="dh"><span>${t("cart")}</span><button class="ib" onclick="closeLayer()" aria-label="close">${ico("x")}</button></div>
-  <div class="db">${
-    items.length
-      ? items
-          .map(
-            ({
-              p,
-              n,
-            }) => `<div class="ci">${p.img ? `<img src="${esc(p.img)}" alt="">` : `<div class="ph">${ico("image")}</div>`}
-  <div class="in"><div class="pn">${esc(p.name)}</div><b>${money(cur(p))}</b><div class="qt"><button onclick="qty('${p.id}',-1)" aria-label="-">${ico("minus")}</button><span>${n}</span><button onclick="qty('${p.id}',1)" aria-label="+">${ico("plus")}</button></div></div>
-  <button class="ib" onclick="qty('${p.id}',-${n})" aria-label="remove">${ico("trash-2")}</button></div>`,
-          )
-          .join("")
-      : `<div class="empty">${ico("shopping-bag")}<p>${t("empty")}</p></div>`
-  }</div>
-  ${items.length ? `<div style="border-top:1px solid var(--bd)"><div class="tot"><span>${t("total")}</span><span>${money(sum)}</span></div><button class="btn full" onclick="checkout()">${ico("send")}${t("checkout")}</button></div>` : ""}</aside></div>`;
-        $("#ov").onclick = (e) => {
-          if (e.target.id === "ov") closeLayer();
-        };
-        icons();
-      }
-      function checkout() {
-        if (!st.user) {
-          toast(t("needLogin"), "info");
-          return loginForm();
-        }
-        modal(`${head(t("checkout"))}<label class="fl">${t("fname")}<input id="on" value="${esc(st.user.name)}"></label>
-  <label class="fl">${t("phone")}<input id="op" type="tel" value="${esc(st.user.phone || "")}"></label>
-  <label class="fl">${t("comment")}<textarea id="oc"></textarea></label>
-  <button class="btn full" onclick="sendOrder()">${ico("send")}${t("checkout")}</button>`);
-      }
-      async function sendOrder() {
-        const name = $("#on").value.trim(),
-          phone = $("#op").value.trim();
-        if (!name || !phone) return toast(t("fill"), "alert-circle");
-        const items = cartItems(),
-          sum = items.reduce((a, x) => a + cur(x.p) * x.n, 0),
-          cm = $("#oc").value.trim();
-        const text =
-          `Yangi buyurtma\n${name}, ${phone}\n\n` +
-          items
-            .map(
-              ({ p, n }, i) =>
-                `${i + 1}. ${p.name} x${n} = ${money(cur(p) * n)}${p.byName ? ` (${p.byName})` : ""}`,
-            )
-            .join("\n") +
-          `\n\n${t("total")}: ${money(sum)}` +
-          (cm ? `\n${t("comment")}: ${cm}` : "");
-        let ok = false;
+      async function probeNetwork() {
+        if (navigator.onLine === false) return false;
         try {
-          const r = await fetch(CONFIG.ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text }),
-          });
-          ok = r.ok;
-        } catch {}
-        if (!ok) {
-          try {
-            await navigator.clipboard.writeText(text);
-          } catch {}
-          window.open(`https://t.me/${CONFIG.BOT}`, "_blank");
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 3500);
+          await fetch(
+            "https://cdn.jsdelivr.net/npm/lucide@0.468.0/package.json?_=" +
+              Date.now(),
+            { mode: "no-cors", cache: "no-store", signal: ctrl.signal },
+          );
+          clearTimeout(timer);
+          return true;
+        } catch {
+          return navigator.onLine !== false;
         }
-        st.orders.unshift({
-          at: Date.now(),
-          sum,
-          lines: items.map(({ p, n }) => `${p.name} x${n}`),
-        });
-        DB.set("orders", st.orders);
-        st.cart = {};
-        DB.set("cart", st.cart);
-        updateBadge();
-        closeLayer();
-        toast(ok ? t("sent") : t("sentTg"), "send");
       }
 
-      /* ===== KIRISH / PROFIL ===== */
-      function loginForm() {
-        modal(`${head(t("login"))}<label class="fl">${t("fname")}<input id="ln" autocomplete="name"></label>
-  <label class="fl">${t("phone")}<input id="lp" type="tel" placeholder="+998" autocomplete="tel"></label>
-  <button class="btn full" onclick="doLogin()">${ico("log-in")}${t("login")}</button>`);
-      }
-      function doLogin() {
-        const name = $("#ln").value.trim();
-        if (!name) return toast(t("fill"), "alert-circle");
-        st.user = { name, phone: $("#lp").value.trim() };
-        DB.set("user", st.user);
-        closeLayer();
-        redraw();
-        toast(`${t("hi")}, ${name}`);
-      }
-      function openProfile(tab) {
-        const u = st.user || { name: "", phone: "" };
-        const body = {
-          profile: `<label class="fl">${t("fname")}<input id="un" value="${esc(u.name)}"></label><label class="fl">${t("phone")}<input id="up" type="tel" value="${esc(u.phone)}"></label>
-    <div class="r2"><button class="btn sec" onclick="logout()">${ico("log-out")}${t("logout")}</button><button class="btn" onclick="saveProfile()">${ico("check")}${t("save")}</button></div>`,
-          orders: st.orders.length
-            ? st.orders
-                .map(
-                  (o) =>
-                    `<div class="row"><div><b>${new Date(o.at).toLocaleDateString()}</b><div style="color:var(--mut)">${o.lines.map(esc).join(", ")}</div></div><b>${money(o.sum)}</b></div>`,
-                )
-                .join("")
-            : `<div class="empty">${ico("receipt")}<p>${t("noOrd")}</p></div>`,
-          settings: `<label class="fl">${t("lang")}<select onchange="setLang(this.value);openProfile('settings')">${[
-            ["uz", "O'zbekcha"],
-            ["ru", "Русский"],
-            ["en", "English"],
-          ]
-            .map(
-              ([v, n]) =>
-                `<option value="${v}" ${st.lang === v ? "selected" : ""}>${n}</option>`,
-            )
-            .join("")}</select></label>
-    <button class="btn sec full" style="margin-bottom:12px" onclick="flip();openProfile('settings')">${ico(st.theme === "dark" ? "sun" : "moon")}${t("theme")}</button>
-    <a class="btn sec full" href="tel:${CONFIG.PHONE.replace(/\s/g, "")}">${ico("phone")}${t("call")}</a>`,
-        }[tab];
-        modal(
-          `${head(t("profile"))}<div class="ptabs">${["profile", "orders", "settings"].map((k) => `<button class="tab ${tab === k ? "on" : ""}" onclick="openProfile('${k}')">${t(k)}</button>`).join("")}</div>${body}`,
-        );
-      }
-      function saveProfile() {
-        const name = $("#un").value.trim();
-        if (!name) return toast(t("fill"), "alert-circle");
-        st.user = { name, phone: $("#up").value.trim() };
-        DB.set("user", st.user);
-        redraw();
-        toast(t("saved"));
-      }
-      function logout() {
-        st.user = null;
-        DB.set("user", null);
-        closeLayer();
-        redraw();
-      }
-      function langPicker() {
-        modal(
-          `<h3><span>${D.uz.chooseLang} / ${D.ru.chooseLang} / ${D.en.chooseLang}</span></h3><div class="menu">${[
-            ["uz", "O'zbekcha"],
-            ["ru", "Русский"],
-            ["en", "English"],
-          ]
-            .map(
-              ([v, n]) =>
-                `<button class="btn sec" onclick="setLang('${v}');closeLayer()">${ico("globe")}${n}</button>`,
-            )
-            .join("")}</div>`,
-        );
+      async function checkNet(notifyIfOffline = false) {
+        const ok = await probeNetwork();
+        setNetStatus(ok);
+        if (!ok && notifyIfOffline) {
+          toast("Hali ham internet yo'q", "wifi-off");
+        }
+        return ok;
       }
 
-      /* ===== START: har sahifa oxirida boot() chaqiriladi ===== */
-      function boot() {
-        applyTheme();
-        document.documentElement.lang = st.lang || "uz";
-        redraw();
-        if (!st.lang) langPicker();
+      function needNet() {
+        if (!S.online || navigator.onLine === false) {
+          setNetStatus(false);
+          showOfflineModal();
+          return false;
+        }
+        return true;
       }
 
-      /* Faqat shu sahifaga tegishli qism: katalog */
-      function renderPage() {
-        const cats = [
-          "all",
-          ...new Set(st.products.map((p) => p.cat).filter(Boolean)),
-        ];
-        window._cats = cats;
-        $("#tabs").innerHTML = cats
-          .map(
-            (k, i) =>
-              `<button class="tab ${st.cat === k ? "on" : ""}" onclick="st.cat=_cats[${i}];renderPage()">${esc(k === "all" ? t("all") : k)}</button>`,
-          )
-          .join("");
+      /* ===== chizish ===== */
+      function hd() {
+        const p = S.p;
+        $("#hd").innerHTML =
+          `<a class="logo" href="#" onclick="setCat(0);scrollTo(0,0);return false">${ico("store")}<span>${esc(S.cfg.shop_name)}</span></a>
+<div class="srch">${ico("search")}<input id="q" placeholder="Mahsulot qidirish" value="${esc(S.q)}" oninput="S.q=this.value;grid()"></div>
+<div class="acts">${p?.is_seller ? `<button type="button" class="btn sm" onclick="pForm()">${ico("plus")}<span class="hm">Tovar qo'shish</span></button>` : `<button type="button" class="btn sm sec" onclick="codeForm()">${ico("key-round")}<span class="hm">Sotuvchi bo'lish</span></button>`}
+<button type="button" class="ib" onclick="flip()" aria-label="Mavzu">${ico(S.theme === "dark" ? "sun" : "moon")}</button>
+<button type="button" class="ib ct" onclick="cart()" aria-label="Savat">${ico("shopping-cart")}<span class="badge" hidden></span></button>
+${p ? `<button type="button" class="avatar ut" onclick="prof('p')" aria-label="Profil">${av(p)}</button>` : `<button type="button" class="btn ut" onclick="auth()">${ico("log-in")}<span>Kirish</span></button>`}</div>`;
+        $("#bn").innerHTML =
+          `<button type="button" class="on" onclick="setCat(0);scrollTo(0,0)">${ico("house")}<span>Asosiy</span></button>
+<button type="button" onclick="cart()">${ico("shopping-cart")}<span>Savat</span><span class="badge" hidden></span></button>
+<button type="button" onclick="${p?.is_seller ? "pForm()" : "codeForm()"}">${ico(p?.is_seller ? "plus" : "key-round")}<span>${p?.is_seller ? "Tovar" : "Sotuvchi"}</span></button>
+<button type="button" onclick="${p ? "prof('p')" : "auth()"}">${ico("user-round")}<span>${p ? esc((p.full_name || "Profil").split(" ")[0]) : "Kirish"}</span></button>`;
+        ic();
+        badge();
+        sz();
+      }
+      function tabs() {
+        $("#tabs").innerHTML = CATS.map(
+          (c, i) =>
+            `<button type="button" class="tab ${S.cat === i ? "on" : ""}" onclick="setCat(${i})">${ico(c[2])}${esc(c[1])}</button>`,
+        ).join("");
         $("#tool").innerHTML =
-          `<select onchange="st.sort=this.value;renderGrid()" aria-label="sort">${[
-            ["new", "newest"],
-            ["asc", "asc"],
-            ["desc", "desc2"],
-            ["disc", "bigD"],
+          `<select onchange="S.sort=this.value;grid()" aria-label="Saralash">${[
+            ["new", "Yangilari"],
+            ["asc", "Arzonroq"],
+            ["desc", "Qimmatroq"],
+            ["disc", "Chegirma ko'p"],
           ]
             .map(
-              ([v, k]) =>
-                `<option value="${v}" ${st.sort === v ? "selected" : ""}>${t(k)}</option>`,
+              ([v, n]) =>
+                `<option value="${v}" ${S.sort === v ? "selected" : ""}>${n}</option>`,
             )
             .join("")}</select>
-  <select onchange="st.onlyD=this.value==='1';renderGrid()" aria-label="filter"><option value="0">${t("allP")}</option><option value="1" ${st.onlyD ? "selected" : ""}>${t("onlyD")}</option></select>`;
-        renderGrid();
+<select onchange="S.dis=this.value==='1';grid()" aria-label="Filtr"><option value="0">Barcha mahsulotlar</option><option value="1" ${S.dis ? "selected" : ""}>Faqat chegirmali</option></select>`;
+        ic();
       }
-      function renderGrid() {
-        const q = st.q.toLowerCase().trim();
-        const l = st.products.filter(
+      const setCat = (i) => {
+        S.cat = i;
+        tabs();
+        grid();
+      };
+      function grid() {
+        const q = S.q.toLowerCase().trim(),
+          c = CATS[S.cat][0];
+        const l = S.prods.filter(
           (p) =>
-            (st.cat === "all" || p.cat === st.cat) &&
-            (!st.onlyD || pct(p)) &&
-            (p.name + " " + (p.desc || "")).toLowerCase().includes(q),
+            (c === "all" || p.category === c) &&
+            (!S.dis || pct(p)) &&
+            ((p.name || "") + " " + (p.description || ""))
+              .toLowerCase()
+              .includes(q),
         );
         l.sort(
           {
-            new: (a, b) => b.at - a.at,
+            new: (a, b) =>
+              String(b.created_at || "").localeCompare(
+                String(a.created_at || ""),
+              ),
             asc: (a, b) => cur(a) - cur(b),
             desc: (a, b) => cur(b) - cur(a),
             disc: (a, b) => pct(b) - pct(a),
-          }[st.sort],
+          }[S.sort],
         );
         const g = $("#grid");
         if (!l.length) {
           g.style.display = "block";
-          g.innerHTML = `<div class="empty">${ico("package-search")}<h2>${t("nf")}</h2><p>${t("nfSub")}</p>${st.seller ? `<br><button class="btn" onclick="productForm()">${ico("plus")}${t("addP")}</button>` : ""}</div>`;
-          return icons();
+          g.innerHTML = `<div class="empty">${ico("package-search")}<h2>Mahsulotlar topilmadi</h2><p>Bu bo'limda hozircha mahsulot yo'q.</p></div>`;
+          return ic();
         }
         g.style.display = "";
         g.innerHTML = l
           .map(
-            (p) => `<article class="pc">
-    ${pct(p) ? `<span class="off">-${pct(p)}%</span>` : ""}
-    ${canDel(p) ? `<button class="del" onclick="delP('${p.id}')" aria-label="delete">${ico("trash-2")}</button>` : ""}
-    ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : `<div class="ph">${ico("image")}</div>`}
-    <div class="pb"><div class="pn">${esc(p.name)}</div>
-    ${p.byName ? `<div class="by">${t("by")}: ${esc(p.byName)}</div>` : ""}
-    <div class="pp"><b>${money(cur(p))}</b>${pct(p) ? `<s>${money(p.price)}</s>` : ""}</div>
-    <button class="btn sm full" style="margin-top:auto" onclick="addCart('${p.id}')">${ico("shopping-cart")}${t("add")}</button></div></article>`,
+            (
+              p,
+            ) => `<article class="pc" onclick="openProd('${p.id}')">${pct(p) ? `<span class="off">-${pct(p)}%</span>` : ""}
+${can(p) ? `<button type="button" class="del" onclick="event.stopPropagation();del('${p.id}')" aria-label="O'chirish">${ico("trash-2")}</button>` : ""}
+${p.image_url ? `<img class="pi" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">` : `<div class="ph">${ico("image")}</div>`}
+<div class="pb"><div class="pn">${esc(p.name)}</div><div class="by"><span class="avatar">${av(p.seller)}</span><span>${esc(p.seller?.full_name || "")}</span></div>
+<div class="pp"><b>${money(cur(p))}</b>${pct(p) ? `<s>${money(p.price)}</s>` : ""}</div>
+<button type="button" class="btn sm full" style="margin-top:auto" onclick="event.stopPropagation();add('${p.id}')">${ico("shopping-cart")}Savatga</button></div></article>`,
           )
           .join("");
-        icons();
+        ic();
       }
-      boot();
+      function draw() {
+        document.title = S.cfg.shop_name;
+        hd();
+        tabs();
+        grid();
+      }
+
+      /* ===== ma'lumot ===== */
+      function loadMe() {
+        const u = store.get("dokon_user", null);
+        if (u) {
+          S.me = { id: u.id };
+          S.p = u;
+        } else {
+          S.me = null;
+          S.p = null;
+        }
+      }
+      function refresh() {
+        loadMe();
+        S.prods = store.get("dokon_prods", []);
+        S.orders = store.get("dokon_orders", []);
+        S.cfg = store.get("dokon_cfg", { shop_name: "Online Do'kon", phone: "" });
+        draw();
+      }
+
+      /* ===== ODDIY KIRISH: LYUBOY TEL RAQAM VA LYUBOY PAROL ===== */
+      function auth() {
+        if (!needNet()) return;
+        modal(`${head("Kirish")}
+<div class="r2">
+  <label class="fl">Ism<input id="afn" autocomplete="given-name" maxlength="40" placeholder="Ism"></label>
+  <label class="fl">Familiya<input id="aln" autocomplete="family-name" maxlength="40" placeholder="Familiya"></label>
+</div>
+<label class="fl">Telefon raqam<input id="ap" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel"></label>
+<label class="fl">Parol<input id="aw" type="password" placeholder="••••••••" autocomplete="current-password"></label>
+<button type="button" class="btn full" onclick="doAuth()">${ico("log-in")}Kirish</button>`);
+        setTimeout(() => $("#ap")?.focus(), 40);
+        $("#aw").onkeydown = (e) => {
+          if (e.key === "Enter") doAuth();
+        };
+      }
+      function doAuth() {
+        if (!needNet()) return;
+        const rawPhone = $("#ap").value.trim();
+        const digits = rawPhone.replace(/\D/g, "") || String(Date.now());
+        const fn = $("#afn").value.trim();
+        const ln = $("#aln").value.trim();
+        const full =
+          [fn, ln].filter(Boolean).join(" ").trim() ||
+          rawPhone ||
+          "Foydalanuvchi";
+        const phoneStr = rawPhone || "+" + digits;
+
+        const user = {
+          id: "u-" + digits,
+          full_name: full,
+          phone: phoneStr,
+          avatar_url: "",
+          bio: "",
+          is_seller: false,
+        };
+        store.set("dokon_user", user);
+        closeL();
+        refresh();
+        toast("Xush kelibsiz");
+      }
+      function logout() {
+        localStorage.removeItem("dokon_user");
+        closeL();
+        refresh();
+      }
+
+      /* ===== SOTUVCHI KODI: LYUBOY KOD, FAQAT BOSHQA ODAM YOZMAGAN BO'LSIN ===== */
+      function codeForm() {
+        if (!needNet()) return;
+        if (!S.me) {
+          toast("Avval kiring", "info");
+          return auth();
+        }
+        if (S.p?.is_seller) return pForm();
+        modal(`${head("Sotuvchi bo'lish")}<div class="keyic">${ico("key-round")}</div><p class="hint">Istalgan yangi sotuvchi kodini kiriting (boshqa odam yozmagan bo'lishi kerak). Shundan so'ng tovar qo'sha olasiz.</p>
+<input id="cd" class="code" maxlength="40" autocomplete="off" spellcheck="false" placeholder="KOD" aria-label="Sotuvchi kodi"><p class="err" id="ce"></p>
+<button type="button" class="btn full" onclick="redeem('cd','ce')">${ico("check")}Faollashtirish</button>`);
+        $("#cd").focus();
+        $("#cd").onkeydown = (e) => {
+          if (e.key === "Enter") redeem("cd", "ce");
+        };
+      }
+      function redeem(i, e) {
+        if (!needNet()) return;
+        const raw = $("#" + i).value.trim();
+        const errEl = $("#" + e);
+        errEl.textContent = "";
+        if (!raw) {
+          errEl.textContent = "Kod yozing";
+          return $("#" + i).focus();
+        }
+        const keyNorm = normCode(raw);
+        const myId = S.me?.id || "guest";
+        const taken = getUsedCodes().find(
+          (x) => x.code === keyNorm && x.user_id !== myId,
+        );
+        if (taken) {
+          errEl.textContent = "Bu kodni boshqa odam yozgan, boshqa kod yozing";
+          return;
+        }
+        saveUsedCode(keyNorm, myId);
+        S.p = { ...S.p, is_seller: true };
+        store.set("dokon_user", S.p);
+        closeL();
+        draw();
+        toast("Siz endi sotuvchisiz", "badge-check");
+      }
+
+      /* ===== rasm (base64) ===== */
+      function readImg(f, mx) {
+        return new Promise((ok, no) => {
+          const im = new Image();
+          im.onload = () => {
+            const k = Math.min(1, mx / Math.max(im.width, im.height));
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(im.width * k));
+            c.height = Math.max(1, Math.round(im.height * k));
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            ok(c.toDataURL("image/jpeg", 0.8));
+          };
+          im.onerror = no;
+          im.src = URL.createObjectURL(f);
+        });
+      }
+
+      /* ===== tovar ===== */
+      function pForm() {
+        if (!needNet()) return;
+        if (!S.p?.is_seller) return codeForm();
+        modal(`${head("Tovar qo'shish")}<div class="pv" id="pv">${ico("image")}</div>
+<label class="btn sec sm full" style="cursor:pointer;margin-bottom:12px">${ico("upload")}Rasm yuklash<input type="file" accept="image/*" id="pf" hidden></label>
+<label class="fl">Nomi<input id="pn" maxlength="120"></label>
+<div class="r2"><label class="fl">Asl narx<input id="pr" type="number" min="1" inputmode="numeric"></label><label class="fl">Chegirmali narx<input id="ps" type="number" min="1" inputmode="numeric"></label></div>
+<label class="fl">Bo'lim<select id="pc">${CATS.slice(1)
+          .map((c) => `<option value="${esc(c[0])}">${esc(c[1])}</option>`)
+          .join("")}</select></label>
+<label class="fl">Tavsif<textarea id="pd" maxlength="1500"></textarea></label><p class="err" id="pe"></p>
+<div class="r2"><button type="button" class="btn sec full" onclick="closeL()">Bekor qilish</button><button type="button" class="btn full" id="sv" onclick="saveP()">${ico("check")}Saqlash</button></div>`);
+        window._img = "";
+        $("#pf").onchange = async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          window._img = await readImg(f, 800);
+          $("#pv").style.backgroundImage = `url("${window._img}")`;
+          $("#pv").innerHTML = "";
+        };
+      }
+      function saveP() {
+        if (!needNet()) return;
+        const name = $("#pn").value.trim(),
+          price = +$("#pr").value,
+          sale = +$("#ps").value || null,
+          e = $("#pe");
+        if (!name || !price)
+          return (e.textContent = "Nom va narxni to'ldiring");
+        if (sale && sale >= price)
+          return (e.textContent =
+            "Chegirmali narx asl narxdan kichik bo'lishi kerak");
+
+        const prod = {
+          id: "p-" + Date.now(),
+          seller_id: S.me.id,
+          seller: {
+            full_name: S.p.full_name,
+            phone: S.p.phone,
+            avatar_url: S.p.avatar_url,
+            bio: S.p.bio,
+          },
+          name,
+          price,
+          sale,
+          category: $("#pc").value,
+          description: $("#pd").value.trim(),
+          image_url: window._img || "",
+          created_at: new Date().toISOString(),
+        };
+        S.prods.unshift(prod);
+        store.set("dokon_prods", S.prods);
+        closeL();
+        draw();
+        toast("Saqlandi");
+      }
+      function del(id) {
+        if (!needNet()) return;
+        if (!confirm("O'chirilsinmi?")) return;
+        S.prods = S.prods.filter((x) => x.id !== id);
+        store.set("dokon_prods", S.prods);
+        delete S.cart[id];
+        saveCart();
+        draw();
+        toast("O'chirildi", "trash-2");
+      }
+      function openProd(id) {
+        const p = S.prods.find((x) => x.id === id);
+        if (!p) return;
+        const s = p.seller || {};
+        modal(`${head(esc(p.name))}${p.image_url ? `<img src="${esc(p.image_url)}" alt="" style="width:100%;border-radius:14px;margin-bottom:12px">` : ""}
+<div class="pp" style="margin-bottom:10px"><b style="font-size:22px">${money(cur(p))}</b>${pct(p) ? `<s>${money(p.price)}</s>` : ""}</div>
+<p style="margin-bottom:14px;line-height:1.5;word-break:break-word">${esc(p.description) || ""}</p>
+<div class="sbox"><div class="pav" style="margin:0"><span class="avatar" style="width:52px;height:52px">${av(s)}</span><div style="min-width:0"><b>${esc(s.full_name)}</b><div style="color:var(--mut);font-size:13px">Sotuvchi</div></div></div>
+${s.bio ? `<p style="margin-top:10px;font-size:14px;word-break:break-word">${esc(s.bio)}</p>` : ""}
+${s.phone ? `<a class="btn sec full" style="margin-top:10px" href="tel:${esc(s.phone)}">${ico("phone")}${esc(s.phone)}</a>` : ""}</div>
+<button type="button" class="btn full" onclick="add('${p.id}');closeL()">${ico("shopping-cart")}Savatga</button>`);
+      }
+
+      /* ===== savat ===== */
+      function add(id) {
+        S.cart[id] = (S.cart[id] || 0) + 1;
+        saveCart();
+        toast("Savatga qo'shildi", "shopping-cart");
+      }
+      function qty(id, d) {
+        S.cart[id] = (S.cart[id] || 0) + d;
+        if (S.cart[id] <= 0) delete S.cart[id];
+        saveCart();
+        cart();
+      }
+      const items = () =>
+        Object.entries(S.cart)
+          .map(([id, n]) => ({ p: S.prods.find((x) => x.id === id), n }))
+          .filter((x) => x.p);
+      function cart() {
+        const it = items(),
+          sum = it.reduce((a, x) => a + cur(x.p) * x.n, 0);
+        $("#layer").innerHTML =
+          `<div class="cov" onclick="closeL()"></div><aside class="dr"><div class="dh"><span>Savat</span><button type="button" class="ib" onclick="closeL()" aria-label="Yopish">${ico("x")}</button></div>
+<div class="db">${
+            it.length
+              ? it
+                  .map(
+                    ({
+                      p,
+                      n,
+                    }) => `<div class="ci">${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : `<div class="ph">${ico("image")}</div>`}
+<div class="in"><div class="pn">${esc(p.name)}</div><b>${money(cur(p))}</b><div class="qt"><button type="button" onclick="qty('${p.id}',-1)" aria-label="Kamaytirish">${ico("minus")}</button><span>${n}</span><button type="button" onclick="qty('${p.id}',1)" aria-label="Ko'paytirish">${ico("plus")}</button></div></div>
+<button type="button" class="ib" onclick="qty('${p.id}',-${n})" aria-label="Olib tashlash">${ico("trash-2")}</button></div>`,
+                  )
+                  .join("")
+              : `<div class="empty">${ico("shopping-bag")}<p>Savat bo'sh</p></div>`
+          }</div>
+${it.length ? `<div class="df"><div class="tot"><span>Jami</span><span>${money(sum)}</span></div><button type="button" class="btn full" onclick="checkout()">${ico("send")}Buyurtma berish</button></div>` : ""}</aside>`;
+        ic();
+      }
+      function checkout() {
+        if (!needNet()) return;
+        if (!S.p) {
+          toast("Buyurtma uchun avval kiring", "info");
+          return auth();
+        }
+        modal(`${head("Buyurtma berish")}<label class="fl">Ism familiya<input id="on" value="${esc(S.p.full_name)}"></label><label class="fl">Telefon<input id="op" type="tel" value="${esc(S.p.phone)}"></label>
+<label class="fl">Izoh<textarea id="oc"></textarea></label><p class="err" id="oe"></p><button type="button" class="btn full" onclick="sendOrder()">${ico("send")}Buyurtma berish</button>`);
+      }
+      function sendOrder() {
+        if (!needNet()) return;
+        const n = $("#on").value.trim(),
+          ph = $("#op").value.trim();
+        if (!n || !ph)
+          return ($("#oe").textContent = "Ism familiya va telefonni kiriting");
+        const it = items();
+        const total = it.reduce((a, x) => a + cur(x.p) * x.n, 0);
+        S.orders.unshift({
+          id: "o-" + Date.now(),
+          name: n,
+          phone: ph,
+          comment: $("#oc").value.trim(),
+          items: it.map((x) => ({ name: x.p.name, qty: x.n })),
+          total,
+          created_at: new Date().toISOString(),
+        });
+        store.set("dokon_orders", S.orders);
+        S.cart = {};
+        saveCart();
+        closeL();
+        toast("Buyurtma yuborildi", "send");
+      }
+
+      /* ===== profil ===== */
+      function prof(t = "p") {
+        const p = S.p;
+        if (!p) return auth();
+        const nm = splitName(p.full_name);
+        const tabs = [
+          ["p", "Profil"],
+          ["o", "Buyurtmalar"],
+        ];
+        let b = "";
+        if (t === "p")
+          b = `<div class="pav"><span class="avatar" id="av">${av(p)}</span><label class="btn sec sm" style="cursor:pointer">${ico("camera")}Rasm<input type="file" accept="image/*" id="af" hidden></label></div>
+${p.is_seller ? `<div class="sbox"><span class="seller-badge">${ico("badge-check")}<span>Siz sotuvchisiz</span></span></div>` : `<div class="sbox"><label class="fl" style="margin:0">Sotuvchi kodi (tovar qo'shish huquqi)<input id="sc" class="code" style="font-size:18px;height:48px" maxlength="40" autocomplete="off" spellcheck="false" placeholder="KOD"></label><p class="err" id="se"></p><button type="button" class="btn full" onclick="redeem('sc','se')">${ico("key-round")}Faollashtirish</button></div>`}
+<div class="r2">
+  <label class="fl">Ism<input id="ufn" value="${esc(nm.fn)}" maxlength="40"></label>
+  <label class="fl">Familiya<input id="uln" value="${esc(nm.ln)}" maxlength="40"></label>
+</div>
+<label class="fl">Telefon<input id="up" type="tel" value="${esc(p.phone)}"></label>
+<label class="fl">Tavsif (o'zingiz haqingizda)<textarea id="ub" maxlength="500">${esc(p.bio || "")}</textarea></label>
+<div class="r2"><button type="button" class="btn sec full" onclick="logout()">${ico("log-out")}Chiqish</button><button type="button" class="btn full" onclick="saveProf()">${ico("check")}Saqlash</button></div>`;
+        if (t === "o") {
+          b = S.orders.length
+            ? S.orders
+                .map(
+                  (o) =>
+                    `<div class="row"><div><b>${new Date(o.created_at).toLocaleDateString()} · ${esc(o.name)}</b><div style="color:var(--mut)">${esc(o.phone)}<br>${(o.items || []).map((i) => esc(i.name) + " x" + i.qty).join(", ")}</div></div><b>${money(o.total)}</b></div>`,
+                )
+                .join("")
+            : `<div class="empty">${ico("receipt")}<p>Buyurtmalar yo'q</p></div>`;
+        }
+        modal(
+          `${head("Profil")}<div class="ptabs">${tabs.map(([k, n]) => `<button type="button" class="tab ${t === k ? "on" : ""}" onclick="prof('${k}')">${n}</button>`).join("")}</div>${b}`,
+        );
+        if (t === "p")
+          $("#af").onchange = async (e) => {
+            if (!needNet()) return;
+            const f = e.target.files[0];
+            if (!f) return;
+            const u = await readImg(f, 400);
+            S.p.avatar_url = u;
+            store.set("dokon_user", S.p);
+            $("#av").innerHTML = av(S.p);
+            hd();
+            toast("Rasm saqlandi");
+          };
+      }
+      function saveProf() {
+        if (!needNet()) return;
+        const fn = $("#ufn").value.trim(),
+          ln = $("#uln").value.trim(),
+          n = [fn, ln].filter(Boolean).join(" ").trim() || "Foydalanuvchi";
+        S.p.full_name = n;
+        S.p.phone = $("#up").value.trim();
+        S.p.bio = $("#ub").value.trim();
+        store.set("dokon_user", S.p);
+        draw();
+        toast("Saqlandi");
+      }
+
+      /* ===== start ===== */
+      document.documentElement.dataset.theme = S.theme;
+      addEventListener("resize", sz);
+      addEventListener("offline", () => setNetStatus(false));
+      addEventListener("online", () => checkNet(false));
+      setInterval(() => checkNet(false), 15000);
+      refresh();
+      checkNet(false);
     </script>
   </body>
 </html>
