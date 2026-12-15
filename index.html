@@ -574,6 +574,7 @@
         display: flex;
         gap: 10px;
         padding: 12px 0;
+        flex-wrap: wrap;
       }
       .tool select {
         flex: 0 1 220px;
@@ -585,7 +586,7 @@
       }
       .gt {
         flex: 1;
-        min-width: 0;
+        min-width: 160px;
         display: flex;
         align-items: baseline;
         gap: 10px;
@@ -599,28 +600,35 @@
         font-size: 14px;
       }
 
-      /* ===== kartochkalar (Uzum uslubi) ===== */
+      /* ===== kartochkalar (bir xil balandlik va tekis joylashuv) ===== */
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
         gap: 20px 16px;
         padding-bottom: 40px;
+        align-items: stretch;
       }
       .pc {
         display: flex;
         flex-direction: column;
+        height: 100%;
         position: relative;
         min-width: 0;
         cursor: pointer;
         border-radius: 14px;
-        transition: transform 0.2s;
+        background: var(--surf);
+        border: 1px solid var(--bd);
+        box-shadow: var(--sh);
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
       }
       .pc.sold .imgw {
         opacity: 0.72;
       }
       .imgw {
         position: relative;
-        border-radius: 14px;
+        border-radius: 14px 14px 0 0;
         overflow: hidden;
         background: var(--surf);
       }
@@ -641,16 +649,17 @@
         color: var(--mut);
       }
       .pb {
-        padding: 10px 4px 4px;
+        padding: 10px 10px 12px;
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 6px;
         flex: 1;
       }
       .pn {
         font-weight: 500;
         font-size: 14px;
-        line-height: 1.3;
+        line-height: 1.35;
+        min-height: calc(1.35em * 2);
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -711,6 +720,8 @@
         align-items: center;
         gap: 4px;
         font-size: 14px;
+        margin-top: auto;
+        padding-top: 2px;
       }
       .rt svg {
         width: 15px;
@@ -722,12 +733,12 @@
         color: var(--mut);
       }
       .pc .btn {
-        margin-top: auto;
-        height: 44px;
+        margin-top: 6px;
+        height: 42px;
         border-radius: 12px;
       }
       .pb .rt + .btn {
-        margin-top: 8px;
+        margin-top: 6px;
       }
       .off {
         position: absolute;
@@ -1035,19 +1046,22 @@
         justify-content: space-between;
         gap: 10px;
         padding: 10px 0;
-        border-bottom: 1px solid var(--bd);
+        border-top: 1px solid var(--bd);
         font-size: 14px;
+      }
+      .row:first-of-type {
+        border-top: 0;
       }
       .pav {
         display: flex;
         align-items: center;
         gap: 14px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
       .pav .avatar {
-        width: 72px;
-        height: 72px;
-        font-size: 28px;
+        width: 68px;
+        height: 68px;
+        font-size: 26px;
       }
       .sbox {
         background: var(--soft);
@@ -1058,17 +1072,27 @@
       .seller-badge {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         font-weight: 700;
-        font-size: 15px;
+        font-size: 13px;
         line-height: 1.25;
-        vertical-align: middle;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--pri2);
       }
       .seller-badge svg.lucide {
-        width: 22px;
-        height: 22px;
+        width: 16px;
+        height: 16px;
         color: var(--pri);
         display: block;
+      }
+      .p-bio {
+        font-size: 14px;
+        color: var(--mut);
+        line-height: 1.45;
+        margin-bottom: 10px;
+        word-break: break-word;
       }
 
       /* ===== sozlamalar sahifasi ===== */
@@ -1116,7 +1140,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 10px 0;
+        padding: 11px 0;
         border-top: 1px solid var(--bd);
         flex-wrap: wrap;
       }
@@ -1234,31 +1258,32 @@
         color: var(--sale);
       }
       .sw {
-        width: 48px;
-        height: 28px;
+        width: 52px;
+        height: 30px;
         border-radius: 999px;
         background: var(--bd);
         position: relative;
-        transition: 0.2s;
+        transition: background-color 0.22s ease, box-shadow 0.22s ease;
         flex-shrink: 0;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.16);
       }
       .sw:after {
         content: "";
         position: absolute;
         top: 3px;
         left: 3px;
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
         background: #fff;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-        transition: 0.2s;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+        transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1);
       }
       .sw.on {
         background: var(--pri);
       }
       .sw.on:after {
-        transform: translateX(20px);
+        transform: translateX(22px);
       }
 
       /* ===== toast / footer / bottom nav ===== */
@@ -1501,6 +1526,7 @@
         .grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 16px 10px;
+          align-items: stretch;
         }
         .pp b {
           font-size: 17px;
@@ -1887,6 +1913,7 @@
         fs: 15,
         dbUrl: DB_URL,
         snow: true,
+        compact: false,
       });
 
       const S = {
@@ -1938,13 +1965,6 @@
               String(d.getMonth() + 1).padStart(2, "0") +
               "." +
               d.getFullYear();
-      };
-      const splitName = (full) => {
-        const a = String(full || "")
-          .trim()
-          .split(/\s+/)
-          .filter(Boolean);
-        return { fn: a[0] || "", ln: a.slice(1).join(" ") };
       };
       const normCode = (v) =>
         String(v || "")
@@ -2119,7 +2139,8 @@
         S.set.snow = !S.set.snow;
         saveSet();
         snowSync();
-        setv();
+        if (S.view === "set") setv();
+        toast(S.set.snow ? "Qor yog'ishi yoqildi" : "Qor yog'ishi o'chirildi", "snowflake");
       }
 
       /* ===== THEME ===== */
@@ -2175,6 +2196,12 @@
         applyTheme();
         sz();
       }
+      function toggleCompact() {
+        S.set.compact = !S.set.compact;
+        saveSet();
+        if (S.view === "set") setv();
+        toast(S.set.compact ? "Ixcham rejim yoqildi" : "Oddiy rejim yoqildi");
+      }
 
       /* ===== FIREBASE REALTIME DATABASE API ===== */
       const okProd = (p) =>
@@ -2201,7 +2228,6 @@
         },
         async j(path, m = "GET", body) {
           const cleanPath = String(path || "").replace(/^\/+/, "");
-          const sep = "?";
           const opts = {
             method: m,
             cache: "no-store",
@@ -2216,7 +2242,7 @@
             "/" +
             cleanPath +
             ".json" +
-            (m === "GET" ? sep + "_=" + Date.now() : "");
+            (m === "GET" ? "?_=" + Date.now() : "");
           const r = await fetch(url, opts);
           if (!r.ok) throw new Error(r.status);
           return r.json();
@@ -2405,7 +2431,7 @@
 <button type="button" class="ib" onclick="flip()" aria-label="Mavzu">${ico(THEMES[S.set.theme].dark ? "sun" : "moon")}</button>
 <button type="button" id="hset" class="ib ut${set ? " act" : ""}" onclick="go('set')" aria-label="Sozlamalar">${ico("settings")}</button>
 <button type="button" class="ib ct" onclick="cart()" aria-label="Savat">${ico("shopping-cart")}<span class="badge" hidden></span></button>
-${p ? `<button type="button" class="avatar ut" onclick="prof('p')" aria-label="Profil">${av(p)}</button>` : `<button type="button" class="btn ut" onclick="auth()">${ico("log-in")}<span>Kirish</span></button>`}</div>`;
+${p ? `<button type="button" class="avatar ut" onclick="go('set')" aria-label="Profil va sozlamalar">${av(p)}</button>` : `<button type="button" class="btn ut" onclick="auth()">${ico("log-in")}<span>Kirish</span></button>`}</div>`;
         bn();
         ic();
         badge();
@@ -2419,7 +2445,7 @@ ${p ? `<button type="button" class="avatar ut" onclick="prof('p')" aria-label="P
 <button type="button" onclick="cart()">${ico("shopping-cart")}<span>Savat</span><span class="badge" hidden></span></button>
 <button type="button" onclick="${p?.is_seller ? "pForm()" : "codeForm()"}">${ico(p?.is_seller ? "plus" : "key-round")}<span>${p?.is_seller ? "Tovar" : "Sotuvchi"}</span></button>
 <button type="button" class="${v === "set" ? "on" : ""}" onclick="go('set')">${ico("settings")}<span>Sozlama</span></button>
-<button type="button" onclick="${p ? "prof('p')" : "auth()"}">${ico("user-round")}<span>${p ? esc((p.full_name || "Profil").split(" ")[0]) : "Kirish"}</span></button>`;
+<button type="button" onclick="${p ? "go('set')" : "auth()"}">${ico("user-round")}<span>${p ? esc((p.full_name || "Profil").split(" ")[0]) : "Kirish"}</span></button>`;
         ic();
         badge();
       }
@@ -2526,6 +2552,7 @@ ${ico("snowflake").replace("<i ", '<i class="hf hf1" ')}${ico("snowflake").repla
         else S.fav[id] = 1;
         store.set("dokon_fav", S.fav);
         grid();
+        if (S.view === "set") setv();
         toast(
           S.fav[id] ? "Sevimlilarga qo'shildi" : "Sevimlilardan olib tashlandi",
           "heart",
@@ -2563,6 +2590,9 @@ ${ico("snowflake").replace("<i ", '<i class="hf hf1" ')}${ico("snowflake").repla
           return ic();
         }
         g.style.display = "";
+        g.style.gridTemplateColumns = S.set.compact
+          ? "repeat(auto-fill, minmax(165px, 1fr))"
+          : "";
         g.innerHTML = l
           .map((p) => {
             const r = rstat(p.id);
@@ -2687,6 +2717,48 @@ ${sold ? `<button type="button" class="btn sec full" disabled>${ico("package-x")
         toast("Chiqildi", "log-out");
       }
 
+      /* ===== profilni tahrirlash ===== */
+      let draftAv = "";
+      function editProf() {
+        if (!S.p) return auth();
+        draftAv = S.p.avatar_url || "";
+        modal(`${head("Profilni tahrirlash")}
+<div class="pav"><div class="avatar" id="pav_pv">${draftAv ? `<img src="${esc(draftAv)}" alt="">` : esc((S.p.full_name?.[0] || "F").toUpperCase())}</div><div style="flex:1"><label class="fl" style="margin:0">Profil rasmi<input type="file" accept="image/*" onchange="onAvImg(this)"></label></div></div>
+<label class="fl">Ism va familiya<input id="pfn" maxlength="80" value="${esc(S.p.full_name || "")}"></label>
+<label class="fl">Telefon raqam<input id="pph" type="tel" maxlength="30" value="${esc(S.p.phone || "")}"></label>
+<label class="fl">Bio / Manzil<textarea id="pbio" maxlength="200" placeholder="Qisqacha ma'lumot yoki yetkazib berish manzili">${esc(S.p.bio || "")}</textarea></label>
+<div class="r2"><button type="button" class="btn sec full" onclick="draftAv='';$('#pav_pv').innerHTML='${esc((S.p.full_name?.[0] || "F").toUpperCase())}'">${ico("trash-2")}Rasmni o'chirish</button><button type="button" class="btn full" onclick="saveProf()">${ico("save")}Saqlash</button></div>`);
+      }
+      async function onAvImg(inp) {
+        const f = inp.files?.[0];
+        if (!f) return;
+        try {
+          draftAv = await readImg(f, 300, 0.82);
+          const el = $("#pav_pv");
+          if (el) el.innerHTML = `<img src="${esc(draftAv)}" alt="">`;
+        } catch {
+          toast("Rasmni o'qib bo'lmadi", "alert-triangle");
+        }
+      }
+      function saveProf() {
+        if (!S.p) return;
+        const name = $("#pfn").value.trim() || S.p.full_name || "Foydalanuvchi";
+        const phone = $("#pph").value.trim();
+        const bio = $("#pbio").value.trim();
+        S.p = {
+          ...S.p,
+          full_name: name,
+          phone,
+          bio,
+          avatar_url: draftAv,
+        };
+        store.set("dokon_user", S.p);
+        closeL();
+        hd();
+        if (S.view === "set") setv();
+        toast("Profil saqlandi");
+      }
+
       /* ===== sotuvchi kodi ===== */
       function codeForm() {
         if (!needNet()) return;
@@ -2742,7 +2814,8 @@ ${sold ? `<button type="button" class="btn sec full" disabled>${ico("package-x")
               return;
             }
           } catch {
-            errEl.textContent = "Bazaga ulanib bo'lmadi, qayta urinib ko'ring";
+            errEl.textContent =
+              "Bazaga ulanib bo'lmadi, qayta urinib ko'ring";
             return;
           }
         } else if (
@@ -2857,8 +2930,7 @@ ${sold ? `<button type="button" class="btn sec full" disabled>${ico("package-x")
           pe = $("#pe");
         pe.textContent = "";
         if (!name) return (pe.textContent = "Tovar nomini yozing");
-        if (!price || price <= 0)
-          return (pe.textContent = "To'g'ri narx kiriting");
+        if (!price || price <= 0) return (pe.textContent = "To'g'ri narx kiriting");
         if (sale !== null && (sale <= 0 || sale >= price))
           return (pe.textContent = "Chegirma narx asl narxdan kichik bo'lsin");
 
@@ -2951,9 +3023,7 @@ ${list.map((rv) => `<div class="rv"><div class="rh"><div class="avatar">${esc((r
       }
       function setStar(n) {
         revStar = n;
-        document
-          .querySelectorAll("#rstars button")
-          .forEach((b, i) => b.classList.toggle("on", i < n));
+        document.querySelectorAll("#rstars button").forEach((b, i) => b.classList.toggle("on", i < n));
       }
       async function onRImg(inp) {
         const f = inp.files?.[0];
@@ -3003,6 +3073,7 @@ ${list.map((rv) => `<div class="rv"><div class="rh"><div class="avatar">${esc((r
         if (!p || isSold(p)) return;
         S.cart[id] = (S.cart[id] || 0) + 1;
         saveCart();
+        if (S.view === "set") setv();
         toast("Savatga qo'shildi", "shopping-cart");
       }
       function qnt(id, d) {
@@ -3015,17 +3086,16 @@ ${list.map((rv) => `<div class="rv"><div class="rh"><div class="avatar">${esc((r
       function cart() {
         const list = items(),
           total = list.reduce((a, x) => a + cur(x.p) * x.n, 0);
-        $("#layer").innerHTML =
-          `<div class="cov" onclick="closeL()"></div><aside class="dr"><div class="dh"><span>Savat (${cc()})</span><button type="button" class="ib" onclick="closeL()">${ico("x")}</button></div><div class="db">${
-            list.length
-              ? list
-                  .map(
-                    ({ p, n }) =>
-                      `<div class="ci">${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : `<div class="ph">${ico("image")}</div>`}<div class="in"><div class="pn">${esc(p.name)}</div><div><b>${money(cur(p) * n)}</b></div><div class="qt"><button type="button" onclick="qnt('${p.id}',-1)">-</button><span>${n}</span><button type="button" onclick="qnt('${p.id}',1)">+</button></div></div></div>`,
-                  )
-                  .join("")
-              : `<p class="hint">Savat bo'sh</p>`
-          }</div>${list.length ? `<div class="df"><div class="tot"><span>Jami:</span><b>${money(total)}</b></div><button type="button" class="btn full" onclick="checkout()">Buyurtma berish</button></div>` : ""}</aside>`;
+        $("#layer").innerHTML = `<div class="cov" onclick="closeL()"></div><aside class="dr"><div class="dh"><span>Savat (${cc()})</span><button type="button" class="ib" onclick="closeL()">${ico("x")}</button></div><div class="db">${
+          list.length
+            ? list
+                .map(
+                  ({ p, n }) =>
+                    `<div class="ci">${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : `<div class="ph">${ico("image")}</div>`}<div class="in"><div class="pn">${esc(p.name)}</div><div><b>${money(cur(p) * n)}</b></div><div class="qt"><button type="button" onclick="qnt('${p.id}',-1)">-</button><span>${n}</span><button type="button" onclick="qnt('${p.id}',1)">+</button></div></div></div>`,
+                )
+                .join("")
+            : `<p class="hint">Savat bo'sh</p>`
+        }</div>${list.length ? `<div class="df"><div class="tot"><span>Jami:</span><b>${money(total)}</b></div><button type="button" class="btn full" onclick="checkout()">Buyurtma berish</button></div>` : ""}</aside>`;
         document.body.classList.add("lock");
         ic();
       }
@@ -3035,12 +3105,7 @@ ${list.map((rv) => `<div class="rv"><div class="rh"><div class="avatar">${esc((r
         const total = list.reduce((a, x) => a + cur(x.p) * x.n, 0);
         const ord = {
           id: "o-" + Date.now(),
-          items: list.map(({ p, n }) => ({
-            id: p.id,
-            name: p.name,
-            n,
-            price: cur(p),
-          })),
+          items: list.map(({ p, n }) => ({ id: p.id, name: p.name, n, price: cur(p) })),
           total,
           created_at: new Date().toISOString(),
         };
@@ -3049,19 +3114,43 @@ ${list.map((rv) => `<div class="rv"><div class="rh"><div class="avatar">${esc((r
         S.cart = {};
         saveCart();
         closeL();
+        if (S.view === "set") setv();
         toast("Buyurtma qabul qilindi!");
       }
 
-      /* ===== profil va sozlamalar ===== */
-      function prof() {
-        if (!S.p) return auth();
-        modal(`${head("Profil")}
-<div class="pav"><div class="avatar">${av(S.p)}</div><div><b>${esc(S.p.full_name)}</b><div class="note" style="margin:2px 0 0">${esc(S.p.phone || "")}</div>${S.p.is_seller ? `<span class="seller-badge">${ico("badge-check")}Sotuvchi</span>` : ""}</div></div>
-<div class="row"><span>Buyurtmalar</span><b>${S.orders.length} ta</b></div>
-<div class="row"><span>Sevimlilar</span><b>${Object.keys(S.fav).length} ta</b></div>
-<div class="r2" style="margin-top:16px">${S.p.is_seller ? `<button type="button" class="btn full" onclick="closeL();pForm()">${ico("plus")}Tovar qo'shish</button>` : `<button type="button" class="btn full" onclick="closeL();codeForm()">${ico("key-round")}Sotuvchi bo'lish</button>`}<button type="button" class="btn dng full" onclick="logout()">${ico("log-out")}Chiqish</button></div>`);
+      /* ===== do'kon va xotira sozlamalari ===== */
+      function saveShopCfg() {
+        const name = ($("#cfg_name")?.value || "").trim() || "Online Do'kon";
+        const phone = ($("#cfg_phone")?.value || "").trim();
+        S.cfg = { ...S.cfg, shop_name: name, phone };
+        store.set("dokon_cfg", S.cfg);
+        draw();
+        toast("Do'kon ma'lumotlari saqlandi");
+      }
+      function resetAllSet() {
+        S.set = defSet();
+        saveSet();
+        applyTheme();
+        snowSync();
+        hd();
+        grid();
+        setv();
+        toast("Sozlamalar standart holatga qaytarildi");
+      }
+      function clearCacheData() {
+        S.cart = {};
+        S.fav = {};
+        S.orders = [];
+        store.set("cart", S.cart);
+        store.set("dokon_fav", S.fav);
+        store.set("dokon_orders", S.orders);
+        badge();
+        grid();
+        setv();
+        toast("Savat, sevimlilar va buyurtmalar tozalandi", "trash-2");
       }
 
+      /* ===== profil va sozlamalar sahifasi ===== */
       function setv() {
         const themeCards = Object.entries(THEMES)
           .map(
@@ -3074,15 +3163,63 @@ ${list.map((rv) => `<div class="rv"><div class="rh"><div class="avatar">${esc((r
             `<button type="button" class="dot ${S.set.accent === c ? "on" : ""}" style="background:${c}" onclick="setAccent('${c}')">${S.set.accent === c ? ico("check") : ""}</button>`,
         ).join("");
 
-        $("#setv").innerHTML =
-          `<div class="sh"><h2 class="st" style="margin:0">${ico("settings")}Sozlamalar</h2><button type="button" class="btn sec sm" onclick="back()">${ico("arrow-left")}Orqaga</button></div>
+        const favCount = Object.keys(S.fav || {}).length;
+        const myProdsCount = S.me
+          ? S.prods.filter((p) => p.seller_id === S.me.id).length
+          : 0;
+
+        const profCard = S.p
+          ? `<div class="pav">
+<div class="avatar">${av(S.p)}</div>
+<div style="flex:1;min-width:0">
+<b>${esc(S.p.full_name || "Foydalanuvchi")}</b>
+<div class="note" style="margin:2px 0 6px">${esc(S.p.phone || "Telefon ko'rsatilmagan")}</div>
+${S.p.is_seller ? `<span class="seller-badge">${ico("badge-check")}Sotuvchi</span>` : `<span class="stat">${ico("user")}Xaridor</span>`}
+</div>
+</div>
+${S.p.bio ? `<p class="p-bio">${esc(S.p.bio)}</p>` : ""}
+<div class="row"><span>ID</span><b>${esc(S.p.id || "-")}</b></div>
+<div class="row"><span>Buyurtmalar</span><b>${S.orders.length} ta</b></div>
+<div class="row"><span>Sevimlilar</span><b>${favCount} ta</b></div>
+<div class="row"><span>Savatdagi mahsulotlar</span><b>${cc()} ta</b></div>
+<div class="row"><span>Mening tovarlarim</span><b>${myProdsCount} ta</b></div>
+<div class="r2" style="margin-top:14px">
+<button type="button" class="btn sec full" onclick="editProf()">${ico("user-pen")}Tahrirlash</button>
+${S.p.is_seller ? `<button type="button" class="btn full" onclick="pForm()">${ico("plus")}Tovar qo'shish</button>` : `<button type="button" class="btn full" onclick="codeForm()">${ico("key-round")}Sotuvchi bo'lish</button>`}
+</div>
+<button type="button" class="btn dng full" style="margin-top:10px" onclick="logout()">${ico("log-out")}Hisobdan chiqish</button>`
+          : `<p class="hint" style="text-align:left;margin-bottom:12px">Siz hali tizimga kirmagansiz. Profil ma'lumotlari, buyurtmalar va sotuvchi imkoniyatlaridan foydalanish uchun kiring.</p>
+<div class="row"><span>Buyurtmalar</span><b>${S.orders.length} ta</b></div>
+<div class="row"><span>Sevimlilar</span><b>${favCount} ta</b></div>
+<div class="row"><span>Savatdagi mahsulotlar</span><b>${cc()} ta</b></div>
+<div class="r2" style="margin-top:14px">
+<button type="button" class="btn full" onclick="auth()">${ico("log-in")}Kirish</button>
+<button type="button" class="btn sec full" onclick="codeForm()">${ico("key-round")}Sotuvchi bo'lish</button>
+</div>`;
+
+        $("#setv").innerHTML = `<div class="sh"><h2 class="st" style="margin:0">${ico("settings")}Sozlamalar va profil</h2><button type="button" class="btn sec sm" onclick="back()">${ico("arrow-left")}Orqaga</button></div>
+
+<div class="ss"><h4>${ico("user-circle")}Profil ma'lumotlari</h4>${profCard}</div>
+
 <div class="ss"><h4>${ico("palette")}Ko'rinish va mavzu</h4><div class="tg">${themeCards}</div>
 <div class="sr"><span>Asosiy rang</span><div class="dots">${accDots}<label class="dot pick" title="Rang tanlash"><input type="color" value="${esc(S.set.accent || THEMES[S.set.theme].v.pri)}" oninput="setAccent(this.value,true)" onchange="setAccent(this.value,false)">${ico("pipette")}</label>${S.set.accent ? `<button type="button" class="btn sec sm" onclick="setAccent('')">Tiklash</button>` : ""}</div></div>
 <div class="sr"><span>Shrift o'lchami</span><select onchange="setFs(this.value)"><option value="14" ${S.set.fs === 14 ? "selected" : ""}>Kichik</option><option value="15" ${S.set.fs === 15 ? "selected" : ""}>O'rta</option><option value="16" ${S.set.fs === 16 ? "selected" : ""}>Katta</option></select></div>
-<div class="sr"><span>Qor yog'ishi</span><button type="button" class="sw ${S.set.snow ? "on" : ""}" onclick="toggleSnow()" aria-label="Qor yog'ishi"></button></div></div>
-<div class="ss"><h4>${ico("database")}Ma'lumotlar bazasi (Firebase)</h4>
-<label class="fl">Firebase Realtime Database URL<input id="dburl" value="${esc(S.set.dbUrl)}" placeholder="https://online-do-kon-41cd8-default-rtdb.firebaseio.com"></label>
-<div class="r2"><button type="button" class="btn sec" onclick="S.set.dbUrl=$('#dburl').value.trim();saveSet();toast('Baza manzili saqlandi')">${ico("save")}Saqlash</button><button type="button" class="btn" onclick="S.set.dbUrl=$('#dburl').value.trim();saveSet();sync(true)">${ico("refresh-cw")}Sinxronlash</button></div></div>`;
+<div class="sr"><span>Ixcham katalog<small>${S.set.compact ? "Yoqilgan (ko'proq kartochka)" : "O'chirilgan (standart)"}</small></span><button type="button" class="sw ${S.set.compact ? "on" : ""}" role="switch" aria-checked="${S.set.compact ? "true" : "false"}" onclick="toggleCompact()" aria-label="Ixcham katalog"></button></div>
+<div class="sr"><span>Qor yog'ishi<small>${S.set.snow ? "Yoqilgan" : "O'chirilgan"}</small></span><button type="button" class="sw ${S.set.snow ? "on" : ""}" role="switch" aria-checked="${S.set.snow ? "true" : "false"}" onclick="toggleSnow()" aria-label="Qor yog'ishi"></button></div></div>
+
+<div class="ss"><h4>${ico("store")}Do'kon ma'lumotlari</h4>
+<label class="fl">Do'kon nomi<input id="cfg_name" maxlength="60" value="${esc(S.cfg.shop_name || "Online Do'kon")}" placeholder="Online Do'kon"></label>
+<label class="fl">Aloqa telefoni<input id="cfg_phone" type="tel" maxlength="30" value="${esc(S.cfg.phone || "")}" placeholder="+998 90 123 45 67"></label>
+<button type="button" class="btn full" onclick="saveShopCfg()">${ico("save")}Do'kon ma'lumotlarini saqlash</button></div>
+
+<div class="ss"><h4>${ico("sliders")}Xotira va tarmoq</h4>
+<div class="sr"><span>Internet holati<small>${S.online ? "Tarmoqqa ulangan" : "Aloqa yo'q"}</small></span><span class="stat${S.online ? "" : " bad"}">${ico(S.online ? "wifi" : "wifi-off")}${S.online ? "Onlayn" : "Oflayn"}</span></div>
+<div class="sr"><span>Keshlangan mahsulotlar</span><b>${S.prods.length} ta</b></div>
+<div class="sr"><span>Sharhlar soni</span><b>${S.reviews.length} ta</b></div>
+<div class="r2" style="margin-top:12px">
+<button type="button" class="btn sec full" onclick="resetAllSet()">${ico("rotate-ccw")}Sozlamani tiklash</button>
+<button type="button" class="btn dng full" onclick="clearCacheData()">${ico("trash-2")}Keshni tozalash</button>
+</div></div>`;
         ic();
       }
 
